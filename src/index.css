@@ -208,6 +208,31 @@
     @apply hover:border-primary-300 dark:hover:border-primary-500/40 hover:bg-primary-50/80 dark:hover:bg-primary-500/10 hover:text-primary-700 dark:hover:text-primary-300;
     @apply hover:shadow-sm dark:hover:shadow-primary-500/5;
   }
+
+  .cursor-ambient-glow {
+    background: radial-gradient(
+      circle closest-side,
+      rgba(16, 185, 129, 0.055) 0%,
+      rgba(16, 185, 129, 0.044) 16%,
+      rgba(20, 184, 166, 0.030) 32%,
+      rgba(20, 184, 166, 0.016) 50%,
+      rgba(16, 185, 129, 0.006) 68%,
+      rgba(16, 185, 129, 0) 92%
+    );
+  }
+
+  .dark .cursor-ambient-glow {
+    background: radial-gradient(
+      circle closest-side,
+      rgba(240, 250, 248, 0.072) 0%,
+      rgba(224, 245, 240, 0.058) 14%,
+      rgba(182, 232, 218, 0.040) 28%,
+      rgba(105, 210, 182, 0.023) 44%,
+      rgba(40, 190, 152, 0.010) 60%,
+      rgba(20, 184, 166, 0.003) 76%,
+      rgba(20, 184, 166, 0) 92%
+    );
+  }
 }
 
 @layer utilities {

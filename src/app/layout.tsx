@@ -4,6 +4,7 @@ import "@/index.css";
 import { siteConfig } from "@/data/site";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { CursorAmbientLight } from "@/components/layout/CursorAmbientLight";
 import { PixelCatCompanion } from "@/components/companion";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -114,6 +115,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen bg-white dark:bg-[#0a0a0f] text-gray-900 dark:text-gray-100 transition-colors duration-300 antialiased">
+        <CursorAmbientLight />
         <Navbar />
         {children}
         <Footer />
