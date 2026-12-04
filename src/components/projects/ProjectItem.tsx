@@ -15,6 +15,7 @@ export function ProjectItem({ project }: ProjectItemProps) {
             src={project.image}
             alt={project.title}
             className="w-full h-full"
+            sizes="(min-width: 1024px) 280px, (min-width: 640px) 50vw, 100vw"
           >
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent dark:from-black/60" />
           </ImageReveal>

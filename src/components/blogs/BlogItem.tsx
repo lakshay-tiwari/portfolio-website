@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Calendar, ExternalLink } from "lucide-react";
 import type { Blog } from "@/data/blogs";
 
@@ -21,11 +22,12 @@ export function BlogItem({ blog }: BlogItemProps) {
       className="card-base card-hover group flex flex-col sm:flex-row gap-6 p-5"
     >
       {blog.image && (
-        <div className="sm:w-48 h-40 sm:h-32 rounded-xl overflow-hidden flex-shrink-0">
-          <img
+        <div className="relative sm:w-48 h-40 sm:h-32 rounded-xl overflow-hidden flex-shrink-0">
+          <Image
             src={blog.image}
             alt={blog.title}
-            loading="lazy"
+            fill
+            sizes="(min-width: 640px) 192px, calc(100vw - 4.5rem)"
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
           />
         </div>

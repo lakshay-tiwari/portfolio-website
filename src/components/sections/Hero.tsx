@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import Image from "next/image";
 import { ArrowDown, ArrowUpRight, BadgeCheck, MapPin, ZoomIn } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
 import { socialLinks } from "@/data/social";
@@ -107,9 +108,9 @@ export function Hero() {
     <section id="main" className="relative min-h-screen flex flex-col justify-center overflow-hidden pt-28 pb-16">
       {/* Ambient background glows */}
       <div className="absolute inset-0 bg-grid-pattern-light dark:bg-grid-pattern opacity-60 dark:opacity-40 pointer-events-none" />
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary-500/10 dark:bg-primary-500/15 rounded-full blur-3xl animate-pulse-slow pointer-events-none" />
+      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary-500/10 dark:bg-primary-500/15 rounded-full blur-3xl animate-pulse-slow motion-reduce:animate-none pointer-events-none" />
       <div
-        className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent-500/10 dark:bg-accent-500/15 rounded-full blur-3xl animate-pulse-slow pointer-events-none"
+        className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent-500/10 dark:bg-accent-500/15 rounded-full blur-3xl animate-pulse-slow motion-reduce:animate-none pointer-events-none"
         style={{ animationDelay: "2s" }}
       />
 
@@ -120,15 +121,16 @@ export function Hero() {
             
             {/* Banner Image Container */}
             <div className="relative w-full aspect-[16/9] sm:aspect-[2.2/1] rounded-2xl overflow-hidden border border-gray-200/60 dark:border-white/10 shadow-inner bg-gray-900 select-none">
-              <img
+              {/* LCP element: eager + high priority, responsive AVIF/WebP via next/image */}
+              <Image
                 src={siteConfig.bannerImage}
                 alt={`${siteConfig.name} — Software Engineer portfolio cover banner`}
                 width={1200}
                 height={675}
+                sizes="(min-width: 896px) 800px, calc(100vw - 3.5rem)"
                 fetchPriority="high"
-                decoding="sync"
-                className="w-full h-full object-cover object-[center_82%] select-none pointer-events-none"
                 loading="eager"
+                className="w-full h-full object-cover object-[center_82%] select-none pointer-events-none"
               />
               {/* Subtle gradient overlay to enhance depth */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
@@ -152,15 +154,15 @@ export function Hero() {
                 aria-label={`View ${siteConfig.name}'s profile photo in full screen`}
                 className="group relative w-20 h-20 sm:w-28 sm:h-28 md:w-32 md:h-32 rounded-full overflow-hidden shrink-0 cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 transition-transform duration-300 hover:scale-105"
               >
-                <img
+                {/* Rendered at 80–128px: serve a matching size; normal priority so it doesn't compete with the LCP banner */}
+                <Image
                   src={siteConfig.profileImage}
                   alt={`${siteConfig.name} — Software Engineer portrait`}
                   width={850}
                   height={850}
-                  fetchPriority="high"
-                  decoding="sync"
-                  className="w-full h-full object-cover rounded-full select-none"
+                  sizes="(min-width: 768px) 128px, (min-width: 640px) 112px, 80px"
                   loading="eager"
+                  className="w-full h-full object-cover rounded-full select-none"
                 />
 
                 {/* Hover overlay with zoom icon */}
@@ -254,7 +256,7 @@ export function Hero() {
       <a
         href="#activity"
         aria-label="Scroll to activity"
-        className="mt-10 mx-auto text-gray-400 dark:text-gray-500 hover:text-primary-500 transition-colors animate-bounce"
+        className="mt-10 mx-auto text-gray-400 dark:text-gray-500 hover:text-primary-500 transition-colors animate-bounce motion-reduce:animate-none"
       >
         <ArrowDown className="w-5 h-5" />
       </a>

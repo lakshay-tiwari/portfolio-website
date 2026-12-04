@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import Image from "next/image";
 
 type ImageRevealProps = {
   children?: ReactNode;
@@ -9,6 +10,8 @@ type ImageRevealProps = {
   alt: string;
   delay?: number;
   imageClassName?: string;
+  /** Responsive `sizes` hint so the browser fetches an appropriately sized variant. */
+  sizes?: string;
 };
 
 export function ImageReveal({
@@ -18,6 +21,7 @@ export function ImageReveal({
   alt,
   delay = 0,
   imageClassName = "object-cover",
+  sizes = "100vw",
 }: ImageRevealProps) {
   const [visible, setVisible] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -55,11 +59,12 @@ export function ImageReveal({
         transition: `opacity 0.5s ease-out ${delay}ms, transform 0.5s ease-out ${delay}ms`,
       }}
     >
-      <img
+      {/* Below-the-fold: lazy-loaded, responsive AVIF/WebP; parent reserves the box (no CLS) */}
+      <Image
         src={src}
         alt={alt}
-        loading="eager"
-        decoding="async"
+        fill
+        sizes={sizes}
         className={`w-full h-full ${imageClassName}`}
       />
       {children}

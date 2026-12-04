@@ -20,6 +20,7 @@ export function FeaturedProject({ project, index }: FeaturedProjectProps) {
               alt={`${project.title} (${project.technologies.slice(0, 3).join(", ")}) — Software project by Lakshya Tiwari`}
               className="w-full h-full"
               imageClassName="object-contain w-full h-full"
+              sizes="(min-width: 768px) 320px, calc(100vw - 2rem)"
               delay={index * 100}
             />
           ) : (

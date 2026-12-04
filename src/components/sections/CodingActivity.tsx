@@ -50,7 +50,41 @@ export function CodingActivity() {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const cardContainerRef = useRef<HTMLDivElement>(null);
 
+  const sectionRef = useRef<HTMLElement>(null);
+  // Defer the fetch + 371-cell heatmap render until the section is about one
+  // screen away, so it doesn't compete with hydration/LCP during initial load.
+  const [shouldLoad, setShouldLoad] = useState(false);
+
   useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setShouldLoad(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoad(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "100% 0px" }
+    );
+    observer.observe(el);
+    // Deep links (#activity) or anchor jumps land here directly; also load on hashchange.
+    const onHash = () => {
+      if (window.location.hash === "#activity") setShouldLoad(true);
+    };
+    onHash();
+    window.addEventListener("hashchange", onHash);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("hashchange", onHash);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!shouldLoad) return;
     let isMounted = true;
     async function fetchActivity() {
       try {
@@ -75,7 +109,7 @@ export function CodingActivity() {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [shouldLoad]);
 
   // Auto-scroll to current week on mobile devices only
   useEffect(() => {
@@ -179,7 +213,7 @@ export function CodingActivity() {
   };
 
   return (
-    <section id="activity" className="py-10 md:py-16 relative">
+    <section ref={sectionRef} id="activity" className="py-10 md:py-16 relative">
       <div className="section-container">
         <Reveal>
           <div className="mb-6 sm:mb-8">
@@ -279,7 +313,8 @@ export function CodingActivity() {
                   </div>
 
                   {/* 53 Columns */}
-                  <div className="flex gap-1 pt-1">
+                  {/* One container-level pulse instead of 371 per-cell animations (identical look, far cheaper) */}
+                  <div className={`flex gap-1 pt-1 ${isLoading ? "animate-pulse motion-reduce:animate-none" : ""}`}>
                     {isLoading ? (
                       // Skeleton loader with exact matching grid dimensions
                       Array.from({ length: 53 }).map((_, colIdx) => (
@@ -287,7 +322,7 @@ export function CodingActivity() {
                           {Array.from({ length: 7 }).map((_, rowIdx) => (
                             <div
                               key={rowIdx}
-                              className="w-3 h-3 rounded-sm bg-gray-200/50 dark:bg-white/5 animate-pulse"
+                              className="w-3 h-3 rounded-sm bg-gray-200/50 dark:bg-white/5"
                             />
                           ))}
                         </div>
