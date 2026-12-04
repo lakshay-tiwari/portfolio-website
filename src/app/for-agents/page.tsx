@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getPortfolioMarkdown, getPortfolioData } from "@/data/agentPortfolio";
 import { AgentReader } from "@/components/agents/AgentReader";
 import { siteConfig } from "@/data/site";
 
+const AGENTS_TITLE = "AI Agent & Machine-Readable Profile";
+const AGENTS_DESCRIPTION =
+  "Complete professional portfolio data for Lakshya Tiwari (Software Engineer) formatted for AI agents, LLMs, and automated tools in structured Markdown and JSON.";
+
 export const metadata: Metadata = {
-  title: `AI Agent & Machine-Readable Profile | ${siteConfig.name}`,
-  description:
-    "Complete professional portfolio data formatted for autonomous AI agents, LLMs, automated research tools, and search crawlers in structured Markdown and JSON.",
+  title: AGENTS_TITLE,
+  description: AGENTS_DESCRIPTION,
   alternates: {
-    canonical: "/for-agents",
+    canonical: `${siteConfig.url}/for-agents`,
     types: {
       "text/markdown": "/for-agents.md",
       "application/json": "/api/portfolio",
@@ -16,11 +20,26 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: `AI Agent Profile — ${siteConfig.name}`,
-    description:
-      "Machine-readable portfolio containing verified projects, experience, technical skills, and public links in structured Markdown.",
-    url: "/for-agents",
+    title: `${AGENTS_TITLE} | ${siteConfig.name}`,
+    description: AGENTS_DESCRIPTION,
+    url: `${siteConfig.url}/for-agents`,
+    siteName: siteConfig.name,
     type: "website",
+    images: [
+      {
+        url: siteConfig.bannerImage,
+        width: 1200,
+        height: 675,
+        alt: `${AGENTS_TITLE} — ${siteConfig.name}`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${AGENTS_TITLE} | ${siteConfig.name}`,
+    description: AGENTS_DESCRIPTION,
+    creator: "@Lakshya_tiwari_",
+    images: [siteConfig.bannerImage],
   },
 };
 
@@ -33,9 +52,9 @@ export default function ForAgentsPage() {
       <div className="section-container">
         {/* Breadcrumb / Top link */}
         <div className="mb-6 flex items-center gap-2 text-xs font-mono text-gray-500 dark:text-gray-400">
-          <a href="/" className="hover:text-primary-500 transition-colors">
+          <Link href="/" className="hover:text-primary-500 transition-colors">
             Home
-          </a>
+          </Link>
           <span>/</span>
           <span className="text-gray-900 dark:text-white font-medium">for-agents</span>
         </div>

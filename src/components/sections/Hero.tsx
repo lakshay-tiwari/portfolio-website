@@ -8,12 +8,30 @@ import { siteConfig } from "@/data/site";
 import { ImageViewerModal } from "@/components/ui/ImageViewerModal";
 
 function Typewriter({ words }: { words: string[] }) {
+  const initialWord = words[0] ?? "";
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
-  const [currentText, setCurrentText] = useState("");
+  const [currentText, setCurrentText] = useState(initialWord);
   const [isDeleting, setIsDeleting] = useState(false);
+  const [hasPausedInitial, setHasPausedInitial] = useState(false);
 
   useEffect(() => {
     if (!words || words.length === 0) return;
+
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setCurrentText(words[0]);
+      return;
+    }
+
+    if (!hasPausedInitial) {
+      const initialPause = setTimeout(() => {
+        setHasPausedInitial(true);
+        setIsDeleting(true);
+      }, 2200);
+      return () => clearTimeout(initialPause);
+    }
 
     const word = words[currentWordIndex % words.length];
     const typingSpeed = isDeleting ? 40 : 75;
@@ -39,12 +57,12 @@ function Typewriter({ words }: { words: string[] }) {
     }, typingSpeed);
 
     return () => clearTimeout(timeout);
-  }, [currentText, isDeleting, currentWordIndex, words]);
+  }, [currentText, isDeleting, currentWordIndex, words, hasPausedInitial]);
 
   return (
     <span className="inline-flex items-center text-primary-600 dark:text-primary-400 font-semibold font-display">
       <span>{currentText}</span>
-      <span className="ml-0.5 w-[2px] h-5 sm:h-6 bg-primary-500 animate-pulse" />
+      <span aria-hidden="true" className="ml-0.5 w-[2px] h-5 sm:h-6 bg-primary-500 animate-pulse" />
     </span>
   );
 }
@@ -96,7 +114,7 @@ export function Hero() {
       />
 
       <div className="section-container relative z-10">
-        <Reveal>
+        <Reveal immediate>
           {/* Main Profile Container with subtle dashed border */}
           <div className="relative rounded-3xl border border-dashed border-gray-300/90 dark:border-white/15 p-3 sm:p-5 md:p-6 bg-white/40 dark:bg-white/[0.02] backdrop-blur-sm shadow-sm">
             
@@ -104,7 +122,11 @@ export function Hero() {
             <div className="relative w-full aspect-[16/9] sm:aspect-[2.2/1] rounded-2xl overflow-hidden border border-gray-200/60 dark:border-white/10 shadow-inner bg-gray-900 select-none">
               <img
                 src={siteConfig.bannerImage}
-                alt={`${siteConfig.name} profile cover banner`}
+                alt={`${siteConfig.name} — Software Engineer portfolio cover banner`}
+                width={1200}
+                height={675}
+                fetchPriority="high"
+                decoding="sync"
                 className="w-full h-full object-cover object-[center_82%] select-none pointer-events-none"
                 loading="eager"
               />
@@ -132,7 +154,11 @@ export function Hero() {
               >
                 <img
                   src={siteConfig.profileImage}
-                  alt={siteConfig.name}
+                  alt={`${siteConfig.name} — Software Engineer portrait`}
+                  width={850}
+                  height={850}
+                  fetchPriority="high"
+                  decoding="sync"
                   className="w-full h-full object-cover rounded-full select-none"
                   loading="eager"
                 />
@@ -204,8 +230,8 @@ export function Hero() {
                       key={social.name}
                       href={social.href}
                       target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={social.name}
+                      rel={social.href.startsWith("http") ? "me noopener noreferrer" : "noopener noreferrer"}
+                      aria-label={`${siteConfig.name} on ${social.name}`}
                       title={social.name}
                       className={`group relative p-2.5 sm:p-3 rounded-xl border border-gray-200/80 dark:border-white/10 bg-white/40 dark:bg-white/[0.02] ${social.hoverBorder || "hover:border-primary-300 dark:hover:border-primary-500/40"} ${social.hoverBg || "hover:bg-primary-50 dark:hover:bg-primary-500/5"} transition-all duration-300 hover:-translate-y-0.5 shadow-sm hover:shadow-md`}
                     >

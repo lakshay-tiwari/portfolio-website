@@ -29,48 +29,49 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — ${siteConfig.role}`,
+    default: `${siteConfig.name} | ${siteConfig.role}`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.bio,
-  applicationName: `${siteConfig.name} Portfolio`,
+  applicationName: `${siteConfig.name} — Portfolio`,
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
+  publisher: siteConfig.name,
   keywords: [
     "Lakshya Tiwari",
-    "Full-Stack Engineer",
-    "AI Developer",
+    "Lakshya Tiwari Software Engineer",
+    "Lakshya Tiwari Full Stack Developer",
+    "Lakshya Tiwari AI Engineer",
+    "Lakshya Tiwari Portfolio",
     "Software Engineer",
+    "Full-Stack Developer",
+    "Backend Engineering",
+    "Applied AI",
     "Next.js",
-    "React",
     "TypeScript",
     "Node.js",
     "FastAPI",
     "Python",
-    "Portfolio",
   ],
-  alternates: {
-    canonical: "./",
-  },
   openGraph: {
     type: "website",
     locale: "en_US",
     url: siteConfig.url,
-    siteName: `${siteConfig.name} Portfolio`,
-    title: `${siteConfig.name} — ${siteConfig.role}`,
+    siteName: siteConfig.name,
+    title: `${siteConfig.name} | ${siteConfig.role}`,
     description: siteConfig.bio,
     images: [
       {
         url: siteConfig.bannerImage,
         width: 1200,
-        height: 630,
-        alt: `${siteConfig.name} — ${siteConfig.role}`,
+        height: 675,
+        alt: `${siteConfig.name} — Software Engineer Portfolio`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} — ${siteConfig.role}`,
+    title: `${siteConfig.name} | ${siteConfig.role}`,
     description: siteConfig.bio,
     creator: "@Lakshya_tiwari_",
     images: [siteConfig.bannerImage],
@@ -86,6 +87,9 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+    : undefined,
   icons: {
     icon: "/images/profile_image.webp",
     shortcut: "/images/profile_image.webp",
@@ -107,7 +111,7 @@ export default function RootLayout({
       <head>
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
         <link rel="alternate" type="application/json" href="/api/portfolio" title="Machine-Readable Portfolio API" />
-        <link rel="alternate" type="text/markdown" href="/for-agents" title="AI Agent Portfolio" />
+        <link rel="alternate" type="text/markdown" href="/for-agents.md" title="AI Agent Portfolio (Markdown)" />
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){var d="dark",s=localStorage.getItem("theme"),p=window.matchMedia("(prefers-color-scheme: dark)").matches,isDark=s==="dark"?!0:s==="light"?!1:d==="system"?p:d==="dark";document.documentElement.classList.toggle("dark",isDark)})();`,

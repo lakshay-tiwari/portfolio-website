@@ -30,8 +30,8 @@ export function Footer() {
                   key={social.name}
                   href={social.href}
                   target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.name}
+                  rel={social.href.startsWith("http") ? "me noopener noreferrer" : "noopener noreferrer"}
+                  aria-label={`${siteConfig.name} on ${social.name}`}
                   title={social.name}
                   className={`group relative p-2.5 rounded-xl border border-transparent hover:border-gray-200/80 dark:hover:border-white/10 ${social.hoverBg || "hover:bg-gray-100 dark:hover:bg-white/5"} transition-all duration-200 hover:-translate-y-0.5`}
                 >
@@ -62,7 +62,28 @@ export function Footer() {
           <p suppressHydrationWarning>
             © {new Date().getFullYear()} {siteConfig.name}. Built with love
           </p>
-          <div className="flex items-center gap-3 text-xs font-mono">
+          <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-mono">
+            <Link
+              href="/#experience"
+              className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+            >
+              Experience
+            </Link>
+            <span className="opacity-40">•</span>
+            <Link
+              href="/#projects"
+              className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+            >
+              Projects
+            </Link>
+            <span className="opacity-40">•</span>
+            <Link
+              href="/#skills"
+              className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+            >
+              Skills
+            </Link>
+            <span className="opacity-40">•</span>
             <Link
               href="/blogs"
               className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors"

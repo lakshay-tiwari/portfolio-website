@@ -8,13 +8,24 @@ type RevealProps = {
   delay?: number;
   y?: number;
   once?: boolean;
+  /** Render immediately visible in SSR/initial HTML (recommended for above-the-fold Hero/LCP). */
+  immediate?: boolean;
 };
 
-export function Reveal({ children, className = "", delay = 0, y = 24, once = true }: RevealProps) {
-  const [visible, setVisible] = useState(false);
+export function Reveal({
+  children,
+  className = "",
+  delay = 0,
+  y = 24,
+  once = true,
+  immediate = false,
+}: RevealProps) {
+  const [visible, setVisible] = useState(immediate);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (immediate) return;
+
     if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setVisible(true);
       return;

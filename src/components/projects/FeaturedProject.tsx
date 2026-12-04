@@ -17,7 +17,7 @@ export function FeaturedProject({ project, index }: FeaturedProjectProps) {
           {project.image ? (
             <ImageReveal
               src={project.image}
-              alt={`${project.title} — Project preview`}
+              alt={`${project.title} (${project.technologies.slice(0, 3).join(", ")}) — Software project by Lakshya Tiwari`}
               className="w-full h-full"
               imageClassName="object-contain w-full h-full"
               delay={index * 100}
