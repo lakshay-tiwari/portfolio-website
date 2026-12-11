@@ -19,7 +19,7 @@ export function Footer() {
               {siteConfig.name.split(" ").map((w) => w[0]).join("")}
               <span className="text-primary-500">.</span>
             </Link>
-            <p className="text-sm text-gray-500 dark:text-gray-400">{siteConfig.tagline}</p>
+            <p className="text-sm text-gray-500 dark:text-gray-400 text-center md:text-left md:max-w-[15rem]">{siteConfig.tagline}</p>
           </div>
 
           <div className="flex items-center gap-3">
@@ -49,7 +49,7 @@ export function Footer() {
             type="button"
             onClick={scrollToTop}
             aria-label="Back to top"
-            className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-lg"
+            className="flex items-center gap-2 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-lg"
           >
             <span>Back to top</span>
             <span className="p-1.5 rounded-lg border border-gray-200 dark:border-white/10 group-hover:border-gray-400 dark:group-hover:border-white/30 transition-colors">
@@ -60,7 +60,7 @@ export function Footer() {
 
         <div className="mt-8 pt-8 border-t border-gray-100 dark:border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-gray-400 dark:text-gray-500">
           <p suppressHydrationWarning>
-            © {new Date().getFullYear()} {siteConfig.name}. Built with love
+            © {new Date().getFullYear()} {siteConfig.name}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-mono">
             <Link

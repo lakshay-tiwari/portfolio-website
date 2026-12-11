@@ -122,6 +122,14 @@ export function CodingActivity() {
   }, [isLoading]);
 
   // Transform 365 days into 53 weekly columns aligned by Sunday (row 0) to Saturday (row 6)
+  // A big "0" for a broken streak reads as inactivity; fall back to active days that year.
+  const thirdStat = useMemo(() => {
+    const streak = data?.currentStreak ?? 0;
+    if (streak > 0) return { value: streak, label: "Current Streak (days)" };
+    const activeDays = data?.days.filter((d) => d.total > 0).length ?? 0;
+    return { value: activeDays, label: "Active Days (past year)" };
+  }, [data]);
+
   const { columns, monthLabels } = useMemo(() => {
     if (!data || !data.days || data.days.length === 0) {
       return { columns: [], monthLabels: [] };
@@ -256,10 +264,10 @@ export function CodingActivity() {
               </div>
               <div>
                 <p className="text-xl sm:text-2xl md:text-3xl font-display font-semibold tracking-[-0.03em] tabular-nums text-primary-600 dark:text-primary-400">
-                  {isLoading ? "..." : (data?.currentStreak ?? 0)}
+                  {isLoading ? "..." : thirdStat.value}
                 </p>
                 <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">
-                  Current Streak (days)
+                  {thirdStat.label}
                 </p>
               </div>
             </div>

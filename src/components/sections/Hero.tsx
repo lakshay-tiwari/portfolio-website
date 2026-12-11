@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import { ArrowDown, ArrowUpRight, BadgeCheck, MapPin, ZoomIn } from "lucide-react";
+import { ArrowDown, ArrowUpRight, MapPin, ZoomIn } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
 import { socialLinks } from "@/data/social";
 import { siteConfig } from "@/data/site";
@@ -195,12 +195,11 @@ export function Hero() {
 
             {/* Profile Information */}
             <div className="px-2 sm:px-4 mt-5 sm:mt-6 space-y-3">
-              {/* Name & Verified Badge */}
+              {/* Name */}
               <div className="flex items-center gap-2">
                 <h1 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold tracking-[-0.035em] text-gray-900 dark:text-white">
                   {siteConfig.name}
                 </h1>
-                <BadgeCheck className="w-5 h-5 sm:w-6 sm:h-6 text-sky-500 fill-sky-500/15 shrink-0" />
               </div>
 
               {/* Animated Role with Typewriter Cursor */}

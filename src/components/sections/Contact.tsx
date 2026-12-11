@@ -6,9 +6,6 @@ import {
   Copy,
   Check,
   ArrowUpRight,
-  Sparkles,
-  MapPin,
-  Briefcase,
   Send,
 } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
@@ -56,18 +53,18 @@ export function Contact() {
             </div>
 
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold tracking-[-0.04em] leading-[1.05] text-gray-900 dark:text-white">
-              Let&apos;s create something{" "}
-              <span className="text-primary-600 dark:text-primary-400">remarkable</span>.
+              Hiring for backend or AI roles?{" "}
+              <span className="text-primary-600 dark:text-primary-400">Let&apos;s talk.</span>
             </h2>
             <p className="mt-3 md:mt-4 text-sm sm:text-base text-gray-600 dark:text-gray-400 max-w-xl mx-auto leading-relaxed">
-              Whether you have an engineering role, an ambitious project, or just want to chat AI & systems — my inbox is always open.
+              I&apos;m open to Software Engineering, Full Stack, Backend, and AI/ML roles. Email is the fastest way to reach me.
             </p>
           </div>
         </Reveal>
 
         {/* Premium Contact Showcase Card */}
         <Reveal delay={150}>
-          <div className="relative rounded-3xl border border-gray-200/80 dark:border-white/10 p-5 sm:p-8 md:p-10 bg-white/60 dark:bg-white/[0.02] backdrop-blur-xl shadow-xl shadow-gray-900/5 dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05),0_24px_48px_-28px_rgba(0,0,0,0.7)] overflow-hidden">
+          <div className="relative rounded-3xl border border-gray-200/80 dark:border-white/10 p-5 sm:p-8 bg-white/60 dark:bg-white/[0.02] backdrop-blur-xl shadow-xl shadow-gray-900/5 dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05),0_24px_48px_-28px_rgba(0,0,0,0.7)] overflow-hidden">
             {/* Ambient background glows */}
             <div className="absolute -top-24 -right-24 w-80 h-80 bg-primary-500/10 dark:bg-primary-500/15 rounded-full blur-3xl pointer-events-none" />
             <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-accent-500/10 dark:bg-accent-500/15 rounded-full blur-3xl pointer-events-none" />
@@ -87,7 +84,7 @@ export function Contact() {
                     </span>
                     <a
                       href={`mailto:${siteConfig.email}`}
-                      className="text-base sm:text-lg md:text-xl font-display font-semibold tracking-[-0.02em] text-gray-900 dark:text-white hover:text-primary-600 dark:hover:text-primary-400 transition-colors truncate block"
+                      className="text-base sm:text-lg font-display font-semibold tracking-[-0.02em] text-gray-900 dark:text-white hover:text-primary-600 dark:hover:text-primary-400 transition-colors truncate block"
                       title="Compose email to Lakshya"
                     >
                       {siteConfig.email}
@@ -127,55 +124,13 @@ export function Contact() {
               </div>
             </div>
 
-            {/* Quick Status Bento Highlights */}
-            <div className="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mt-4 sm:mt-6">
-              <div className="p-4 rounded-2xl border border-gray-200/60 dark:border-white/5 bg-gray-50/60 dark:bg-white/[0.02] backdrop-blur-sm">
-                <div className="flex items-center gap-2.5 text-xs font-mono font-medium text-gray-500 dark:text-gray-400 mb-1">
-                  <Sparkles className="w-3.5 h-3.5 text-primary-500" />
-                  <span>Focus Areas</span>
-                </div>
-                <p className="text-sm font-semibold text-gray-900 dark:text-white">
-                  Full-Stack &amp; AI Systems
-                </p>
-                <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                  Next.js, FastAPI, Agentic RAG
-                </p>
-              </div>
-
-              <div className="p-4 rounded-2xl border border-gray-200/60 dark:border-white/5 bg-gray-50/60 dark:bg-white/[0.02] backdrop-blur-sm">
-                <div className="flex items-center gap-2.5 text-xs font-mono font-medium text-gray-500 dark:text-gray-400 mb-1">
-                  <MapPin className="w-3.5 h-3.5 text-primary-500" />
-                  <span>Location</span>
-                </div>
-                <p className="text-sm font-semibold text-gray-900 dark:text-white">
-                  {siteConfig.location}
-                </p>
-                <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                  IST (UTC +5:30) • Open to Remote
-                </p>
-              </div>
-
-              <div className="p-4 rounded-2xl border border-gray-200/60 dark:border-white/5 bg-gray-50/60 dark:bg-white/[0.02] backdrop-blur-sm">
-                <div className="flex items-center gap-2.5 text-xs font-mono font-medium text-gray-500 dark:text-gray-400 mb-1">
-                  <Briefcase className="w-3.5 h-3.5 text-primary-500" />
-                  <span>Opportunities</span>
-                </div>
-                <p className="text-sm font-semibold text-gray-900 dark:text-white">
-                  Full-Time &amp; Freelance
-                </p>
-                <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                  AI &amp; Software Engineering
-                </p>
-              </div>
-            </div>
-
             {/* Social Channels Strip */}
             <div className="relative z-10 mt-6 sm:mt-8 pt-6 border-t border-gray-200/60 dark:border-white/10">
               <p className="text-xs font-mono font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3 text-center sm:text-left">
                 Connect Across Platforms
               </p>
               
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5 sm:gap-3">
+              <div className="flex flex-wrap justify-center sm:justify-start gap-2.5">
                 {socialChannels.map((social) => {
                   const Icon = social.icon;
                   return (
@@ -184,11 +139,11 @@ export function Contact() {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`group flex items-center justify-between p-3 rounded-xl border border-gray-200/70 dark:border-white/10 bg-white/40 dark:bg-white/[0.02] ${social.hoverBorder || "hover:border-primary-400"} ${social.hoverBg || "hover:bg-primary-50/50 dark:hover:bg-primary-500/10"} text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-all duration-200 hover:-translate-y-0.5 active:scale-95 shadow-sm hover:shadow-md`}
+                      className={`group inline-flex items-center gap-3 px-3.5 py-2.5 rounded-xl border border-gray-200/70 dark:border-white/10 bg-white/40 dark:bg-white/[0.02] ${social.hoverBorder || "hover:border-primary-400"} ${social.hoverBg || "hover:bg-primary-50/50 dark:hover:bg-primary-500/10"} text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-all duration-200 hover:-translate-y-0.5 active:scale-95 shadow-sm hover:shadow-md`}
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
                         <Icon className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:scale-110" />
-                        <span className="text-xs sm:text-sm font-medium truncate">
+                        <span className="text-xs sm:text-sm font-medium whitespace-nowrap">
                           {social.name}
                         </span>
                       </div>
