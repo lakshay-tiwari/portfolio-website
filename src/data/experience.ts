@@ -18,7 +18,7 @@ export const experiences: Experience[] = [
   {
     company: "Cognify Systems",
     role: "Full Stack AI Engineer Intern",
-    duration: "August 2026 — Present",
+    duration: "August 2026 - Present",
     location: "Remote",
     logo: "/images/experience/cognify-systems.webp",
     description:
@@ -42,7 +42,7 @@ export const experiences: Experience[] = [
   {
     company: "validator.js, Tridactyl",
     role: "Open Source Contributor",
-    duration: "November 2026 — Present",
+    duration: "November 2026 - Present",
     icon: GitPullRequest,
     description:
       "Contributing fixes and features to open-source projects, including RFC 3339 leap-second validation in validator.js and configurable completion tab symbols in Tridactyl.",
@@ -55,7 +55,7 @@ export const experiences: Experience[] = [
   {
     company: "Airdawg Labs (Caudal AI)",
     role: "AI Systems Evaluation Intern",
-    duration: "July 2026 — August 2026",
+    duration: "July 2026 - August 2026",
     location: "Remote",
     logo: "/images/experience/airdawg-labs.webp",
     description:
@@ -77,7 +77,7 @@ export const experiences: Experience[] = [
   // {
   //   company: "Freelancer",
   //   role: "Software Engineer",
-  //   duration: "January 2026 — Present",
+  //   duration: "January 2026 - Present",
   //   location: "Remote",
   //   description:
   //     "Building responsive websites and full-stack web applications using Next.js, React, and modern web technologies. Developing backend APIs and integrating databases to deliver functional, maintainable web solutions for freelance projects.",

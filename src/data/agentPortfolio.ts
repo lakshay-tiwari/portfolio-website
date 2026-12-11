@@ -151,7 +151,7 @@ export function getPortfolioMarkdown(): string {
   const { profile, skills, projects: projs, experience: exps, contact } = data;
 
   let md = `# ${profile.name}\n\n`;
-  md += `> ${profile.title} — ${profile.summary}\n\n`;
+  md += `> ${profile.title}: ${profile.summary}\n\n`;
 
   md += `## Professional Profile\n\n`;
   md += `- **Name:** ${profile.name}\n`;
@@ -198,7 +198,7 @@ export function getPortfolioMarkdown(): string {
 
   md += `## Experience\n\n`;
   for (const exp of exps) {
-    md += `### ${exp.role} — ${exp.company}\n\n`;
+    md += `### ${exp.role}, ${exp.company}\n\n`;
     md += `- **Duration:** ${exp.duration}\n`;
     if (exp.location) {
       md += `- **Location:** ${exp.location}\n`;
@@ -242,7 +242,7 @@ export function getLlmsTxt(): string {
   const { profile, contact, projects: projs, experience: exps, skills } = data;
 
   let text = `# ${profile.name}\n\n`;
-  text += `> ${profile.title} — ${profile.summary}\n\n`;
+  text += `> ${profile.title}: ${profile.summary}\n\n`;
 
   text += `## Profile\n`;
   text += `- Website: ${contact.portfolioUrl}\n`;

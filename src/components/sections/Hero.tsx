@@ -95,7 +95,7 @@ export function Hero() {
       isOpen: true,
       src: siteConfig.profileImage,
       alt: `${siteConfig.name} - Profile Photo`,
-      title: `${siteConfig.name} — Profile Photo`,
+      title: `${siteConfig.name}, Profile Photo`,
       triggerRef: avatarTriggerRef,
     });
   };
@@ -123,7 +123,7 @@ export function Hero() {
               {/* LCP element: eager + high priority, responsive AVIF/WebP via next/image */}
               <Image
                 src={siteConfig.bannerImage}
-                alt={`${siteConfig.name} — Software Engineer portfolio cover banner`}
+                alt={`${siteConfig.name}, Software Engineer portfolio cover banner`}
                 width={1200}
                 height={675}
                 sizes="(min-width: 896px) 800px, calc(100vw - 3.5rem)"
@@ -157,7 +157,7 @@ export function Hero() {
                 {/* Rendered at 80–128px: serve a matching size; normal priority so it doesn't compete with the LCP banner */}
                 <Image
                   src={siteConfig.profileImage}
-                  alt={`${siteConfig.name} — Software Engineer portrait`}
+                  alt={`${siteConfig.name}, Software Engineer portrait`}
                   width={850}
                   height={850}
                   sizes="(min-width: 768px) 128px, (min-width: 640px) 112px, 80px"

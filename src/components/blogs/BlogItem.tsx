@@ -37,9 +37,9 @@ export function BlogItem({ blog }: BlogItemProps) {
           <Calendar className="w-3.5 h-3.5" />
           <time dateTime={blog.date} className="tabular-nums">{formattedDate}</time>
         </div>
-        <h3 className="text-lg font-display font-semibold tracking-[-0.02em] text-gray-900 dark:text-white mb-2 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors line-clamp-2">
+        <h2 className="text-lg font-display font-semibold tracking-[-0.02em] text-gray-900 dark:text-white mb-2 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors line-clamp-2">
           {blog.title}
-        </h3>
+        </h2>
         <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed line-clamp-2 mb-3">
           {blog.description}
         </p>

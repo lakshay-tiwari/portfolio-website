@@ -6,7 +6,7 @@ export default function NotFound() {
     <main className="min-h-[75vh] flex items-center justify-center section-container py-24">
       <div className="card-base p-8 sm:p-12 text-center max-w-lg mx-auto">
         <span className="text-xs sm:text-sm font-mono font-semibold tracking-wider uppercase text-primary-600 dark:text-primary-400">
-          404 — Page Not Found
+          404 · Page Not Found
         </span>
         <h1 className="mt-3 text-3xl sm:text-4xl font-display font-bold text-gray-900 dark:text-white">
           Lost in Space

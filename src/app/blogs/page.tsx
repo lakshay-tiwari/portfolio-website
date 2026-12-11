@@ -27,7 +27,7 @@ export const metadata: Metadata = {
         url: siteConfig.bannerImage,
         width: 1200,
         height: 675,
-        alt: `${BLOG_TITLE} — ${siteConfig.name}`,
+        alt: `${BLOG_TITLE} | ${siteConfig.name}`,
       },
     ],
   },

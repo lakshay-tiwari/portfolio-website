@@ -36,7 +36,7 @@ export const metadata: Metadata = {
         url: siteConfig.bannerImage,
         width: 1200,
         height: 675,
-        alt: "Lakshya Tiwari — Software Engineer Portfolio",
+        alt: "Lakshya Tiwari, Software Engineer Portfolio",
       },
     ],
   },

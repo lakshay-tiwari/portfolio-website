@@ -17,8 +17,8 @@ export function FeaturedProject({ project, index }: FeaturedProjectProps) {
           {project.image ? (
             <ProjectPreview
               src={project.image}
-              alt={`${project.title} (${project.technologies.slice(0, 3).join(", ")}) — Software project by Lakshya Tiwari`}
-              title={`${project.title} — Preview`}
+              alt={`${project.title} (${project.technologies.slice(0, 3).join(", ")}) - Software project by Lakshya Tiwari`}
+              title={`${project.title} preview`}
               delay={index * 100}
             />
           ) : (
