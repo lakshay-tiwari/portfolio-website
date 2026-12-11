@@ -14,7 +14,7 @@ export function Experience() {
               01. Where I've Worked
             </span>
             <h2 className="mt-2 text-2xl md:text-4xl font-display font-bold text-gray-900 dark:text-white">
-              Experience
+              Professional Experience
             </h2>
           </div>
         </Reveal>

@@ -1,3 +1,5 @@
+import { GitPullRequest, type LucideIcon } from "lucide-react";
+
 export type Experience = {
   company: string;
   role: string;
@@ -6,52 +8,85 @@ export type Experience = {
   description: string;
   responsibilities?: string[];
   technologies: string[];
+  /** Square organisation logo served from /public (rendered inside a themed tile). */
+  logo?: string;
+  /** Icon component used when there is no organisation logo (e.g. open-source work). */
+  icon?: LucideIcon;
 };
 
 export const experiences: Experience[] = [
   {
     company: "Cognify Systems",
     role: "Full Stack AI Engineer Intern",
-    duration: "April 2026 — November 2026",
+    duration: "August 2026 — Present",
     location: "Remote",
+    logo: "/images/experience/cognify-systems.webp",
     description:
-      "Worked on Node.js backend services and Redis-powered asynchronous job processing to support reliable application workflows. Explored MCP servers and advanced RAG approaches, including Adaptive RAG, Corrective RAG, and Hybrid RAG. Built data ingestion and retrieval pipelines connecting backend services with LLM-powered applications, with Docker for containerization and deployment.",
+      "Developing Node.js backend services and Redis-backed distributed workflows, building RAG ingestion and retrieval pipelines with MCP servers, and maintaining shared packages in a Turborepo monorepo.",
     responsibilities: [
-      "Worked on Node.js backend services and Redis-powered asynchronous job processing to support reliable application workflows.",
-      "Explored MCP servers and advanced RAG approaches, including Adaptive RAG, Corrective RAG, and Hybrid RAG.",
-      "Built data ingestion and retrieval pipelines connecting backend services with LLM-powered applications, with Docker for containerization and deployment.",
+      "Developed Node.js backend services and distributed workflows with Redis-backed worker queues, moving long-running jobs off the request path, and containerized them with Docker for consistent deployments.",
+      "Collaborated with the team on MCP servers and 4 RAG strategies (Naive, Adaptive, CRAG, Hybrid), building ingestion and retrieval pipelines for LLM-powered workflows.",
+      "Created shared packages and a modular architecture in a Turborepo monorepo, enabling code reuse and consistent tooling across apps.",
     ],
     technologies: [
       "Node.js",
+      "TypeScript",
       "Redis",
+      "Docker",
       "Turborepo",
       "MCP",
       "RAG",
-      "Docker",
       "LLMs",
-      "TypeScript",
     ],
   },
   {
-    company: "Freelancer",
-    role: "Software Engineer",
-    duration: "January 2026 — Present",
-    location: "Remote",
+    company: "validator.js, Tridactyl",
+    role: "Open Source Contributor",
+    duration: "November 2026 — Present",
+    icon: GitPullRequest,
     description:
-      "Building responsive websites and full-stack web applications using Next.js, React, and modern web technologies. Developing backend APIs and integrating databases to deliver functional, maintainable web solutions for freelance projects.",
+      "Contributing fixes and features to open-source projects, including RFC 3339 leap-second validation in validator.js and configurable completion tab symbols in Tridactyl.",
     responsibilities: [
-      "Building responsive websites and full-stack web applications using Next.js, React, and modern web technologies.",
-      "Developing backend APIs and integrating databases to deliver functional, maintainable web solutions for freelance projects.",
+      "Authored validator.js PR #2987 for issue #2863, restricting isRFC3339 leap seconds (:60) to 23:59 UTC per RFC 3339 and adding 17 new test cases.",
+      "Submitted Tridactyl PR #5580 for issue #4626, making tab symbols configurable in 4 completion types; diagnosed issue #3859 (open since 2021) as fixed and briefed the maintainer, who closed it.",
+    ],
+    technologies: ["JavaScript", "TypeScript", "Open Source", "Testing", "Git"],
+  },
+  {
+    company: "Airdawg Labs (Caudal AI)",
+    role: "AI Systems Evaluation Intern",
+    duration: "July 2026 — August 2026",
+    location: "Remote",
+    logo: "/images/experience/airdawg-labs.webp",
+    description:
+      "Engineered hard-difficulty evaluation tasks to benchmark frontier LLM coding agents, calibrated to a <20% pass rate, with tamper-evident state sealing and crash-recovery logic in sandboxed environments.",
+    responsibilities: [
+      "Engineered 25+ hard-difficulty evaluation tasks across 9+ programming languages, spanning machine learning, systems administration, and game logic, to benchmark frontier LLM coding agents.",
+      "Calibrated tasks to a <20% pass rate on frontier models, validated with GPT-5 and Claude Opus 4.8 over 5+ independent trials each, while keeping 100% Oracle correctness and 0% NOP-baseline success.",
+      "Implemented and tested SHA-256 state sealing and idempotent crash-recovery logic in sandboxed environments, making tampering detectable and letting interrupted runs resume safely.",
     ],
     technologies: [
-      "Next.js",
-      "React",
-      "Express.js",
-      "Prisma",
-      "PostgreSQL",
-      "Tailwind CSS",
+      "LLM Evaluation",
+      "Coding Agents",
+      "Benchmark Design",
+      "Sandboxed Environments",
+      "SHA-256",
     ],
   },
+  // Not listed on the current resume — kept here for easy restoration.
+  // {
+  //   company: "Freelancer",
+  //   role: "Software Engineer",
+  //   duration: "January 2026 — Present",
+  //   location: "Remote",
+  //   description:
+  //     "Building responsive websites and full-stack web applications using Next.js, React, and modern web technologies. Developing backend APIs and integrating databases to deliver functional, maintainable web solutions for freelance projects.",
+  //   responsibilities: [
+  //     "Building responsive websites and full-stack web applications using Next.js, React, and modern web technologies.",
+  //     "Developing backend APIs and integrating databases to deliver functional, maintainable web solutions for freelance projects.",
+  //   ],
+  //   technologies: ["Next.js", "React", "Express.js", "Prisma", "PostgreSQL", "Tailwind CSS"],
+  // },
   // {
   //   company: "Stripe",
   //   role: "Full-Stack Engineer",

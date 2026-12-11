@@ -1,17 +1,49 @@
+import Image from "next/image";
 import type { Experience } from "@/data/experience";
-import { MapPin } from "lucide-react";
+import { Briefcase, MapPin } from "lucide-react";
 
 type ExperienceItemProps = {
   experience: Experience;
   isLast: boolean;
 };
 
+/**
+ * Organisation logo rendered as the timeline node.
+ *
+ * The tile uses the same near-black (#101010) as the company artwork so logos
+ * with an opaque dark background blend edge-to-edge, and transparent logos sit
+ * on a consistent surface in both light and dark themes. It is decorative —
+ * the company name is always rendered as text next to it.
+ */
+function ExperienceLogo({ experience }: { experience: Experience }) {
+  const Icon = experience.icon ?? Briefcase;
+
+  return (
+    <div
+      aria-hidden="true"
+      className="absolute left-0 top-0 z-10 flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-xl overflow-hidden bg-[#101010] ring-1 ring-gray-200 dark:ring-white/10 shadow-sm transition-all duration-300 group-hover:ring-primary-500/60 group-hover:shadow-[0_0_24px_-4px_rgba(16,185,129,0.45)] motion-safe:group-hover:scale-105"
+    >
+      {experience.logo ? (
+        <Image
+          src={experience.logo}
+          alt=""
+          width={48}
+          height={48}
+          className="w-full h-full object-cover select-none pointer-events-none"
+        />
+      ) : (
+        <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-primary-400" strokeWidth={1.75} />
+      )}
+    </div>
+  );
+}
+
 export function ExperienceItem({ experience, isLast }: ExperienceItemProps) {
   return (
-    <div className="relative pl-10 sm:pl-12 pb-10 sm:pb-12 last:pb-0 group">
-      <div className="absolute left-0 top-1.5 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full border-2 border-primary-500 bg-[#f8fafc] dark:bg-[#0a0a0f] z-10 transition-transform duration-300 group-hover:scale-125" />
+    <div className="relative pl-16 sm:pl-20 pb-10 sm:pb-12 last:pb-0 group">
+      <ExperienceLogo experience={experience} />
       {!isLast && (
-        <div className="absolute left-[6px] sm:left-[7px] top-5 sm:top-6 bottom-0 w-0.5 bg-gradient-to-b from-primary-500/40 to-transparent" />
+        <div className="absolute left-[21px] sm:left-[23px] top-[52px] sm:top-14 bottom-1 w-0.5 bg-gradient-to-b from-primary-500/40 to-transparent" />
       )}
 
       <div className="space-y-2">
