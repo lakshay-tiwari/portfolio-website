@@ -55,9 +55,9 @@ export function Contact() {
               <span>Available for opportunities</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold tracking-tight text-gray-900 dark:text-white">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold tracking-[-0.04em] leading-[1.05] text-gray-900 dark:text-white">
               Let&apos;s create something{" "}
-              <span className="text-gradient">remarkable</span>.
+              <span className="text-primary-600 dark:text-primary-400">remarkable</span>.
             </h2>
             <p className="mt-3 md:mt-4 text-sm sm:text-base text-gray-600 dark:text-gray-400 max-w-xl mx-auto leading-relaxed">
               Whether you have an engineering role, an ambitious project, or just want to chat AI & systems — my inbox is always open.
@@ -67,7 +67,7 @@ export function Contact() {
 
         {/* Premium Contact Showcase Card */}
         <Reveal delay={150}>
-          <div className="relative rounded-3xl border border-gray-200/80 dark:border-white/10 p-5 sm:p-8 md:p-10 bg-white/60 dark:bg-white/[0.02] backdrop-blur-xl shadow-xl shadow-gray-900/5 dark:shadow-black/20 overflow-hidden">
+          <div className="relative rounded-3xl border border-gray-200/80 dark:border-white/10 p-5 sm:p-8 md:p-10 bg-white/60 dark:bg-white/[0.02] backdrop-blur-xl shadow-xl shadow-gray-900/5 dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05),0_24px_48px_-28px_rgba(0,0,0,0.7)] overflow-hidden">
             {/* Ambient background glows */}
             <div className="absolute -top-24 -right-24 w-80 h-80 bg-primary-500/10 dark:bg-primary-500/15 rounded-full blur-3xl pointer-events-none" />
             <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-accent-500/10 dark:bg-accent-500/15 rounded-full blur-3xl pointer-events-none" />
@@ -87,7 +87,7 @@ export function Contact() {
                     </span>
                     <a
                       href={`mailto:${siteConfig.email}`}
-                      className="text-base sm:text-lg md:text-xl font-display font-semibold text-gray-900 dark:text-white hover:text-primary-600 dark:hover:text-primary-400 transition-colors truncate block"
+                      className="text-base sm:text-lg md:text-xl font-display font-semibold tracking-[-0.02em] text-gray-900 dark:text-white hover:text-primary-600 dark:hover:text-primary-400 transition-colors truncate block"
                       title="Compose email to Lakshya"
                     >
                       {siteConfig.email}
@@ -118,7 +118,7 @@ export function Contact() {
 
                   <a
                     href={`mailto:${siteConfig.email}`}
-                    className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl bg-primary-700 hover:bg-primary-800 dark:bg-primary-700 dark:hover:bg-primary-600 text-white text-xs sm:text-sm font-semibold shadow-md shadow-primary-500/20 hover:shadow-lg hover:shadow-primary-500/30 transition-all duration-200 hover:-translate-y-0.5 active:scale-95"
+                    className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl bg-primary-700 hover:bg-primary-800 dark:bg-primary-700 dark:hover:bg-primary-600 text-white text-xs sm:text-sm font-semibold [box-shadow:inset_0_1px_0_0_rgba(255,255,255,0.18),0_4px_14px_-4px_rgba(16,185,129,0.35)] hover:[box-shadow:inset_0_1px_0_0_rgba(255,255,255,0.2),0_8px_20px_-6px_rgba(16,185,129,0.45)] transition-all duration-200 hover:-translate-y-0.5 active:scale-95"
                   >
                     <span>Say Hello</span>
                     <Send className="w-3.5 h-3.5 sm:w-4 sm:h-4" />

@@ -62,6 +62,7 @@ export default {
         'float': 'float 6s ease-in-out infinite',
         'pulse-slow': 'pulse 4s ease-in-out infinite',
         'spin-slow': 'spin 8s linear infinite',
+        'drift': 'drift 2.8s cubic-bezier(0.45, 0, 0.55, 1) infinite',
       },
       keyframes: {
         fadeIn: {
@@ -87,6 +88,10 @@ export default {
         gradient: {
           '0%, 100%': { backgroundPosition: '0% 50%' },
           '50%': { backgroundPosition: '100% 50%' },
+        },
+        drift: {
+          '0%, 100%': { transform: 'translateY(0)', opacity: '0.6' },
+          '50%': { transform: 'translateY(5px)', opacity: '1' },
         },
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },

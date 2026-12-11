@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Reveal } from "@/components/motion/Reveal";
+import { SectionHeading } from "@/components/layout/SectionHeading";
 import { BlogItem } from "@/components/blogs/BlogItem";
 import { blogs } from "@/data/blogs";
 import { siteConfig } from "@/data/site";
@@ -75,17 +76,12 @@ export default function BlogsPage() {
           <span className="text-gray-900 dark:text-white font-medium">blogs</span>
         </div>
         <Reveal immediate>
-          <div className="mb-10 md:mb-16">
-            <span className="text-xs sm:text-sm font-mono font-semibold tracking-wider uppercase text-primary-600 dark:text-primary-400">
-              Writing
-            </span>
-            <h1 className="mt-2 text-2xl md:text-4xl font-display font-bold text-gray-900 dark:text-white">
-              Technical Blog
-            </h1>
-            <p className="mt-3 md:mt-4 text-sm sm:text-base text-gray-600 dark:text-gray-400 max-w-xl">
-              Articles and engineering notes by Lakshya Tiwari on AI engineering, backend systems, and web development.
-            </p>
-          </div>
+          <SectionHeading
+            as="h1"
+            eyebrow="Writing"
+            title="Technical Blog"
+            description="Articles and engineering notes by Lakshya Tiwari on AI engineering, backend systems, and web development."
+          />
         </Reveal>
 
         {blogs.length === 0 ? (

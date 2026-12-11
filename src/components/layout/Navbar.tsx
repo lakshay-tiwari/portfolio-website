@@ -77,7 +77,7 @@ export function Navbar() {
           return;
         }
 
-        const sectionIds = ["contact", "skills", "projects", "experience", "activity", "main"];
+        const sectionIds = ["contact", "skills", "projects", "activity", "experience", "main"];
         const scrollPosition = window.scrollY + 220;
 
         for (const id of sectionIds) {
@@ -166,7 +166,7 @@ export function Navbar() {
             : "bg-white/0 dark:bg-[#0a0a0f]/0 backdrop-blur-none border-gray-200/0 dark:border-white/0 shadow-none"
         }`}
       >
-        <div className="section-container flex items-center justify-between h-16 md:h-20">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 group">
             <span className="text-xl font-display font-bold tracking-tight text-gray-900 dark:text-white transition-transform group-hover:scale-105">

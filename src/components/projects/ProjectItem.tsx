@@ -22,7 +22,7 @@ export function ProjectItem({ project }: ProjectItemProps) {
         </div>
       )}
       <div className="p-4 sm:p-6">
-        <h3 className="text-lg font-display font-semibold text-gray-900 dark:text-white mb-2 group-hover/card:text-primary-600 dark:group-hover/card:text-primary-400 transition-colors">
+        <h3 className="text-lg font-display font-semibold tracking-[-0.02em] text-gray-900 dark:text-white mb-2 group-hover/card:text-primary-600 dark:group-hover/card:text-primary-400 transition-colors">
           {project.title}
         </h3>
         <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-4 line-clamp-3">
@@ -30,10 +30,7 @@ export function ProjectItem({ project }: ProjectItemProps) {
         </p>
         <div className="flex flex-wrap gap-1.5 mb-4">
           {project.technologies.map((tech) => (
-            <span
-              key={tech}
-              className="px-2.5 py-1 text-xs font-medium rounded-md bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-gray-400"
-            >
+            <span key={tech} className="tag">
               {tech}
             </span>
           ))}

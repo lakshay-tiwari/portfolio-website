@@ -129,8 +129,8 @@ export default function HomePage() {
       <GreetingIntro />
       <main>
         <Hero />
-        <CodingActivity />
         <Experience />
+        <CodingActivity />
         <Projects />
         <Skills />
         <Contact />

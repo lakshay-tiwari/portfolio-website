@@ -21,7 +21,7 @@ function ExperienceLogo({ experience }: { experience: Experience }) {
   return (
     <div
       aria-hidden="true"
-      className="absolute left-0 top-0 z-10 flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-xl overflow-hidden bg-[#101010] ring-1 ring-gray-200 dark:ring-white/10 shadow-sm transition-all duration-300 group-hover:ring-primary-500/60 group-hover:shadow-[0_0_24px_-4px_rgba(16,185,129,0.45)] motion-safe:group-hover:scale-105"
+      className="absolute left-0 top-0 z-10 flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-xl overflow-hidden bg-[#101010] ring-1 ring-gray-200 dark:ring-white/10 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] transition-all duration-300 group-hover:ring-primary-500/60 group-hover:shadow-[0_0_24px_-4px_rgba(16,185,129,0.45)] motion-safe:group-hover:scale-105"
     >
       {experience.logo ? (
         <Image
@@ -48,10 +48,10 @@ export function ExperienceItem({ experience, isLast }: ExperienceItemProps) {
 
       <div className="space-y-2">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h3 className="text-base sm:text-lg font-display font-semibold text-gray-900 dark:text-white">
+          <h3 className="text-base sm:text-lg font-display font-semibold tracking-[-0.02em] text-gray-900 dark:text-white">
             {experience.role}
           </h3>
-          <span className="text-xs sm:text-sm font-mono text-gray-500 dark:text-gray-400">
+          <span className="text-xs sm:text-sm font-mono tabular-nums text-gray-500 dark:text-gray-400">
             {experience.duration}
           </span>
         </div>
@@ -82,10 +82,7 @@ export function ExperienceItem({ experience, isLast }: ExperienceItemProps) {
         )}
         <div className="flex flex-wrap gap-1.5 pt-2">
           {experience.technologies.map((tech) => (
-            <span
-              key={tech}
-              className="px-2.5 py-1 text-xs font-medium rounded-md bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-gray-400"
-            >
+            <span key={tech} className="tag">
               {tech}
             </span>
           ))}

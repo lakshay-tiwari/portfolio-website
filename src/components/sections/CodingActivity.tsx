@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useRef, useMemo } from "react";
 import { Reveal } from "@/components/motion/Reveal";
+import { SectionHeading } from "@/components/layout/SectionHeading";
 import type { DailyActivity, UnifiedActivityData } from "@/types/activity";
 
 const WEEKDAYS = [
@@ -216,25 +217,18 @@ export function CodingActivity() {
     <section ref={sectionRef} id="activity" className="py-10 md:py-16 relative">
       <div className="section-container">
         <Reveal>
-          <div className="mb-6 sm:mb-8">
-            <span className="text-xs font-mono font-semibold tracking-wider uppercase text-primary-600 dark:text-primary-400">
-              Activity
-            </span>
-            <h2 className="mt-1 text-2xl sm:text-3xl md:text-4xl font-display font-bold text-gray-900 dark:text-white">
-              Coding Activity
-            </h2>
-          </div>
+          <SectionHeading index="02" eyebrow="What I've Been Shipping" title="Coding Activity" className="!mb-6 sm:!mb-8" />
         </Reveal>
 
         <Reveal delay={100}>
           <div
             ref={cardContainerRef}
-            className="relative rounded-3xl border border-dashed border-gray-300/90 dark:border-white/15 p-4 sm:p-6 md:p-8 bg-white/40 dark:bg-white/[0.02] backdrop-blur-sm shadow-sm"
+            className="surface p-4 sm:p-6 md:p-8"
           >
             {/* Top Stat Cards */}
             <div className="grid grid-cols-3 gap-3 sm:gap-4 mb-6 md:mb-8">
               <div>
-                <p className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-primary-600 dark:text-primary-400">
+                <p className="text-xl sm:text-2xl md:text-3xl font-display font-semibold tracking-[-0.03em] tabular-nums text-primary-600 dark:text-primary-400">
                   {isLoading ? "..." : (data?.totalContributions ?? 0).toLocaleString()}
                 </p>
                 <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">
@@ -253,7 +247,7 @@ export function CodingActivity() {
                 )}
               </div>
               <div>
-                <p className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-primary-600 dark:text-primary-400">
+                <p className="text-xl sm:text-2xl md:text-3xl font-display font-semibold tracking-[-0.03em] tabular-nums text-primary-600 dark:text-primary-400">
                   {isLoading ? "..." : (data?.longestStreak ?? 0)}
                 </p>
                 <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">
@@ -261,7 +255,7 @@ export function CodingActivity() {
                 </p>
               </div>
               <div>
-                <p className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-primary-600 dark:text-primary-400">
+                <p className="text-xl sm:text-2xl md:text-3xl font-display font-semibold tracking-[-0.03em] tabular-nums text-primary-600 dark:text-primary-400">
                   {isLoading ? "..." : (data?.currentStreak ?? 0)}
                 </p>
                 <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">

@@ -61,7 +61,7 @@ function Typewriter({ words }: { words: string[] }) {
   }, [currentText, isDeleting, currentWordIndex, words, hasPausedInitial]);
 
   return (
-    <span className="inline-flex items-center text-primary-600 dark:text-primary-400 font-semibold font-display">
+    <span className="inline-flex items-center text-primary-600 dark:text-primary-400 font-semibold font-display tracking-[-0.02em]">
       <span>{currentText}</span>
       <span aria-hidden="true" className="ml-0.5 w-[2px] h-5 sm:h-6 bg-primary-500 animate-pulse" />
     </span>
@@ -108,19 +108,18 @@ export function Hero() {
     <section id="main" className="relative min-h-screen flex flex-col justify-center overflow-hidden pt-28 pb-16">
       {/* Ambient background glows */}
       <div className="absolute inset-0 bg-grid-pattern-light dark:bg-grid-pattern opacity-60 dark:opacity-40 pointer-events-none" />
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary-500/10 dark:bg-primary-500/15 rounded-full blur-3xl animate-pulse-slow motion-reduce:animate-none pointer-events-none" />
+      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary-500/10 dark:bg-primary-500/15 rounded-full blur-3xl pointer-events-none" />
       <div
-        className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent-500/10 dark:bg-accent-500/15 rounded-full blur-3xl animate-pulse-slow motion-reduce:animate-none pointer-events-none"
-        style={{ animationDelay: "2s" }}
+        className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent-500/10 dark:bg-accent-500/15 rounded-full blur-3xl pointer-events-none"
       />
 
       <div className="section-container relative z-10">
         <Reveal immediate>
-          {/* Main Profile Container with subtle dashed border */}
-          <div className="relative rounded-3xl border border-dashed border-gray-300/90 dark:border-white/15 p-3 sm:p-5 md:p-6 bg-white/40 dark:bg-white/[0.02] backdrop-blur-sm shadow-sm">
+          {/* Main Profile Container */}
+          <div className="surface p-3 sm:p-5 md:p-6">
             
             {/* Banner Image Container */}
-            <div className="relative w-full aspect-[16/9] sm:aspect-[2.2/1] rounded-2xl overflow-hidden border border-gray-200/60 dark:border-white/10 shadow-inner bg-gray-900 select-none">
+            <div className="relative w-full aspect-[16/9] sm:aspect-[2.2/1] lg:aspect-[2.5/1] rounded-2xl overflow-hidden bg-gray-900 select-none">
               {/* LCP element: eager + high priority, responsive AVIF/WebP via next/image */}
               <Image
                 src={siteConfig.bannerImage}
@@ -134,6 +133,7 @@ export function Hero() {
               />
               {/* Subtle gradient overlay to enhance depth */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
+              <div aria-hidden="true" className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-black/10 dark:ring-white/10 pointer-events-none" />
             </div>
 
             {/* Avatar & Action Buttons Row (Overlapping the banner) */}
@@ -175,7 +175,7 @@ export function Hero() {
               <div className="flex items-center gap-2.5 sm:gap-3 pt-1 sm:pt-0 shrink-0">
                 <a
                   href="#projects"
-                  className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-primary-700 hover:bg-primary-800 dark:bg-primary-700 dark:hover:bg-primary-600 text-white text-xs sm:text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 shadow-md shadow-primary-500/20 active:scale-95"
+                  className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-primary-700 hover:bg-primary-800 dark:bg-primary-700 dark:hover:bg-primary-600 text-white text-xs sm:text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 [box-shadow:inset_0_1px_0_0_rgba(255,255,255,0.18),0_4px_14px_-4px_rgba(16,185,129,0.35)] active:scale-95"
                 >
                   <span>View Projects</span>
                   <ArrowUpRight className="w-4 h-4" />
@@ -197,7 +197,7 @@ export function Hero() {
             <div className="px-2 sm:px-4 mt-5 sm:mt-6 space-y-3">
               {/* Name & Verified Badge */}
               <div className="flex items-center gap-2">
-                <h1 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold tracking-tight text-gray-900 dark:text-white">
+                <h1 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold tracking-[-0.035em] text-gray-900 dark:text-white">
                   {siteConfig.name}
                 </h1>
                 <BadgeCheck className="w-5 h-5 sm:w-6 sm:h-6 text-sky-500 fill-sky-500/15 shrink-0" />
@@ -254,9 +254,9 @@ export function Hero() {
 
       {/* Subtle scroll down indicator */}
       <a
-        href="#activity"
-        aria-label="Scroll to activity"
-        className="mt-10 mx-auto text-gray-400 dark:text-gray-500 hover:text-primary-500 transition-colors animate-bounce motion-reduce:animate-none"
+        href="#experience"
+        aria-label="Scroll to experience"
+        className="mt-10 mx-auto text-gray-400 dark:text-gray-500 hover:text-primary-500 transition-colors animate-drift motion-reduce:animate-none"
       >
         <ArrowDown className="w-5 h-5" />
       </a>

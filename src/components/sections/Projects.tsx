@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/motion/Reveal";
+import { SectionHeading } from "@/components/layout/SectionHeading";
 import { FeaturedProject } from "@/components/projects/FeaturedProject";
 import { ProjectItem } from "@/components/projects/ProjectItem";
 import { projects } from "@/data/projects";
@@ -13,14 +14,7 @@ export function Projects() {
     <section id="projects" className="section-padding section-gradient-cool">
       <div className="section-container">
         <Reveal>
-          <div className="mb-10 md:mb-16">
-            <span className="text-xs sm:text-sm font-mono font-semibold tracking-wider uppercase text-primary-600 dark:text-primary-400">
-              02. What I've Built
-            </span>
-            <h2 className="mt-2 text-2xl md:text-4xl font-display font-bold text-gray-900 dark:text-white">
-              Projects
-            </h2>
-          </div>
+          <SectionHeading index="03" eyebrow="What I've Built" title="Projects" />
         </Reveal>
 
         {featured.length > 0 && (
@@ -37,7 +31,7 @@ export function Projects() {
           <>
             {featured.length > 0 && (
               <Reveal>
-                <h3 className="text-xl font-display font-semibold text-gray-700 dark:text-gray-300 mb-6">
+                <h3 className="text-xl font-display font-semibold tracking-[-0.02em] text-gray-700 dark:text-gray-300 mb-6">
                   Other Projects
                 </h3>
               </Reveal>
