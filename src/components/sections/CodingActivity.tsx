@@ -225,7 +225,7 @@ export function CodingActivity() {
     <section ref={sectionRef} id="activity" className="py-10 md:py-16 relative">
       <div className="section-container">
         <Reveal>
-          <SectionHeading index="02" eyebrow="What I've Been Shipping" title="Coding Activity" className="!mb-6 sm:!mb-8" />
+          <SectionHeading title="Coding Activity" className="!mb-6 sm:!mb-8" />
         </Reveal>
 
         <Reveal delay={100}>

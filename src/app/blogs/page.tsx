@@ -78,7 +78,6 @@ export default function BlogsPage() {
         <Reveal immediate>
           <SectionHeading
             as="h1"
-            eyebrow="Writing"
             title="Technical Blog"
             description="Articles and engineering notes by Lakshya Tiwari on AI engineering, backend systems, and web development."
           />

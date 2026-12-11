@@ -14,7 +14,7 @@ export function Projects() {
     <section id="projects" className="section-padding section-gradient-cool">
       <div className="section-container">
         <Reveal>
-          <SectionHeading index="03" eyebrow="What I've Built" title="Projects" />
+          <SectionHeading title="Projects" />
         </Reveal>
 
         {featured.length > 0 && (

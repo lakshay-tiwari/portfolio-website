@@ -10,7 +10,7 @@ export function Skills() {
     <section id="skills" className="section-padding section-gradient-cool">
       <div className="section-container">
         <Reveal>
-          <SectionHeading index="04" eyebrow="What I Use" title="Skills & Tools" />
+          <SectionHeading title="Skills & Tools" />
         </Reveal>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">

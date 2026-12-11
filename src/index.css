@@ -117,11 +117,6 @@
       0 24px 48px -28px rgba(0, 0, 0, 0.7);
   }
 
-  /* Small uppercase label above titles ("Featured Project", section eyebrows). */
-  .eyebrow {
-    @apply font-mono text-[11px] sm:text-xs font-medium uppercase tracking-[0.18em] text-primary-600 dark:text-primary-400;
-  }
-
   /* Technology tag used by Experience and Projects so both read as one system. */
   .tag {
     @apply inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium leading-none bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-gray-400 ring-1 ring-inset ring-gray-900/[0.04] dark:ring-white/[0.06];

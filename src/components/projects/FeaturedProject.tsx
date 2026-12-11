@@ -28,7 +28,6 @@ export function FeaturedProject({ project, index }: FeaturedProjectProps) {
       </div>
 
       <div className={`md:col-span-3 ${isImageRight ? "md:order-1" : "md:order-2"}`}>
-        <span className="eyebrow inline-block mb-3">Featured Project</span>
         <h3 className="text-xl md:text-3xl font-display font-semibold tracking-[-0.03em] text-gray-900 dark:text-white mb-3 md:mb-4">
           {project.title}
         </h3>

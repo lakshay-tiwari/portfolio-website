@@ -10,7 +10,7 @@ export function Experience() {
     <section id="experience" className="section-padding section-gradient-warm">
       <div className="section-container">
         <Reveal>
-          <SectionHeading index="01" eyebrow="Where I've Worked" title="Professional Experience" />
+          <SectionHeading title="Professional Experience" />
         </Reveal>
 
         <Reveal delay={100}>
