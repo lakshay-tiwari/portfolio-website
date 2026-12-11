@@ -5,7 +5,7 @@ import { siteConfig } from "@/data/site";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CursorAmbientLight } from "@/components/layout/CursorAmbientLight";
-import { PixelCatCompanion } from "@/components/companion";
+import { RouteAwareCompanion } from "@/components/companion/RouteAwareCompanion";
 import { Analytics } from "@vercel/analytics/next";
 
 const inter = Inter({
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.bio,
-  applicationName: `${siteConfig.name} — Portfolio`,
+  applicationName: `${siteConfig.name} | Portfolio`,
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
   publisher: siteConfig.name,
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
         url: siteConfig.bannerImage,
         width: 1200,
         height: 675,
-        alt: `${siteConfig.name} — Software Engineer Portfolio`,
+        alt: `${siteConfig.name}, Software Engineer Portfolio`,
       },
     ],
   },
@@ -123,7 +123,7 @@ export default function RootLayout({
         <Navbar />
         {children}
         <Footer />
-        <PixelCatCompanion />
+        <RouteAwareCompanion />
         <Analytics />
       </body>
     </html>

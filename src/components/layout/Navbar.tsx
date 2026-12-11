@@ -121,8 +121,8 @@ export function Navbar() {
 
   useEffect(() => {
     setMobileOpen(false);
-    if (pathname === "/blogs") {
-      setActiveSection("/blogs");
+    if (pathname !== "/" && navigationItems.some((item) => item.href === pathname)) {
+      setActiveSection(pathname);
     } else if (pathname === "/") {
       setActiveSection("#main");
     }
@@ -166,9 +166,9 @@ export function Navbar() {
             : "bg-white/0 dark:bg-[#0a0a0f]/0 backdrop-blur-none border-gray-200/0 dark:border-white/0 shadow-none"
         }`}
       >
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16 md:h-20">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-6 h-16 md:h-20">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 group">
+          <Link href="/" className="flex items-center gap-2 group shrink-0">
             <span className="text-xl font-display font-bold tracking-tight text-gray-900 dark:text-white transition-transform group-hover:scale-105">
               {siteConfig.name.split(" ").map((w) => w[0]).join("")}
               <span className="text-primary-500">.</span>
@@ -206,7 +206,7 @@ export function Navbar() {
 
               const content = <span>{item.label}</span>;
 
-              const itemClass = `relative z-10 flex items-center px-4 py-2 text-sm font-medium rounded-full transition-colors duration-200 cursor-pointer select-none ${
+              const itemClass = `relative z-10 flex items-center px-3 lg:px-3.5 py-2 text-sm font-medium whitespace-nowrap rounded-full transition-colors duration-200 cursor-pointer select-none ${
                 isCurrentTarget
                   ? "text-gray-900 dark:text-white"
                   : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"

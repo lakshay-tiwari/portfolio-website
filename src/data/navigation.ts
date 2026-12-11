@@ -10,5 +10,6 @@ export const navigationItems: NavigationItem[] = [
   { label: "Projects", href: "#projects" },
   { label: "Skills", href: "#skills" },
   { label: "Blogs", href: "/blogs" },
+  { label: "Games", href: "/games" },
   { label: "Contact", href: "#contact" },
 ];
