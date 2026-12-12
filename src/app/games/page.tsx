@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { SectionHeading } from "@/components/layout/SectionHeading";
 import { BugHunt } from "@/components/game/BugHunt";
 import { siteConfig } from "@/data/site";
 
-const TITLE = "Games";
+const TITLE = "Bug Hunt";
 const DESCRIPTION = "Bug Hunt: a small browser game by Lakshya Tiwari. Squash bugs before they reach production.";
 
 export const metadata: Metadata = {
@@ -22,27 +20,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function GamesPage() {
+export default function BugHuntPage() {
   return (
-    <main className="min-h-screen pt-28 pb-20 md:pb-28">
-      <div className="section-container">
-        <div className="mb-6 flex items-center gap-2 text-xs font-mono text-gray-500 dark:text-gray-400">
-          <Link href="/" className="hover:text-primary-500 transition-colors">
-            Home
-          </Link>
-          <span>/</span>
-          <span className="text-gray-900 dark:text-white font-medium">games</span>
-        </div>
-
-        <SectionHeading
-          as="h1"
-          title="Bug Hunt"
-          description="A small break from reading. Squash the bugs before they reach production, but leave the features alone."
-          className="!mb-8"
-        />
-
-        <BugHunt />
-      </div>
-    </main>
+    <>
+      <p className="mb-5 text-sm text-gray-600 dark:text-gray-400 max-w-xl">
+        Squash the bugs before they reach production, but leave the features alone.
+      </p>
+      <BugHunt />
+    </>
   );
 }

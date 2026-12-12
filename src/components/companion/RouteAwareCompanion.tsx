@@ -10,7 +10,7 @@ const PixelCatCompanion = dynamic(
   { ssr: false },
 );
 
-/** Pages where the cursor-following cat would get in the way (e.g. the game board). */
+/** Pages (and their sub-pages) where the cursor-following cat would get in the way (the game boards). */
 const HIDDEN_ON = ["/games"];
 
 /**
@@ -44,6 +44,6 @@ export function RouteAwareCompanion() {
     };
   }, []);
 
-  if (!ready || HIDDEN_ON.includes(pathname)) return null;
+  if (!ready || HIDDEN_ON.some((p) => pathname === p || pathname.startsWith(`${p}/`))) return null;
   return <PixelCatCompanion />;
 }

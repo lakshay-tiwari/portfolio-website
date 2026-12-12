@@ -121,8 +121,12 @@ export function Navbar() {
 
   useEffect(() => {
     setMobileOpen(false);
-    if (pathname !== "/" && navigationItems.some((item) => item.href === pathname)) {
-      setActiveSection(pathname);
+    // Route items (e.g. /games) stay active on their sub-pages (e.g. /games/load-balancer)
+    const routeItem = navigationItems.find(
+      (item) => item.href.startsWith("/") && (pathname === item.href || pathname.startsWith(`${item.href}/`)),
+    );
+    if (pathname !== "/" && routeItem) {
+      setActiveSection(routeItem.href);
     } else if (pathname === "/") {
       setActiveSection("#main");
     }
@@ -152,7 +156,7 @@ export function Navbar() {
   };
 
   const isActive = (href: string) => {
-    if (href.startsWith("/")) return pathname === href;
+    if (href.startsWith("/")) return pathname === href || pathname.startsWith(`${href}/`);
     if (pathname !== "/") return false;
     return activeSection === href;
   };
