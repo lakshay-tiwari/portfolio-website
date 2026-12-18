@@ -8,11 +8,13 @@ import dynamic from "next/dynamic";
  * is downloaded when festive mode is off.
  */
 const SnowCanvas = dynamic(() => import("./SnowCanvas"), { ssr: false });
+const PawPrints = dynamic(() => import("./PawPrints"), { ssr: false });
 
 export function FestiveLayers() {
   return (
     <>
       <SnowCanvas />
+      <PawPrints />
     </>
   );
 }
