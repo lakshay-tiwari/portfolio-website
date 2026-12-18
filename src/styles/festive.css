@@ -1,0 +1,8 @@
+/*
+ * Festive 2026 (Christmas / New Year) styles.
+ *
+ * Every rule is scoped under [data-festive="on"] on <html>, which is set by an
+ * inline <head> script only while festive mode is on. With the attribute
+ * absent none of these selectors match, so the site renders exactly as normal.
+ * Delete this file (and its import in app/layout.tsx) to remove the theme.
+ */

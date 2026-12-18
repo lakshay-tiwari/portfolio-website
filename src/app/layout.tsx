@@ -7,6 +7,10 @@ import { Footer } from "@/components/layout/Footer";
 import { CursorAmbientLight } from "@/components/layout/CursorAmbientLight";
 import { RouteAwareCompanion } from "@/components/companion/RouteAwareCompanion";
 import { Analytics } from "@vercel/analytics/next";
+import "@/styles/festive.css"; // FESTIVE-2026
+import { FestiveProvider } from "@/components/festive/FestiveProvider"; // FESTIVE-2026
+import { festiveHeadScript } from "@/lib/festive"; // FESTIVE-2026
+const FESTIVE_HEAD_SCRIPT = festiveHeadScript(); // FESTIVE-2026
 
 const inter = Inter({
   subsets: ["latin"],
@@ -117,14 +121,17 @@ export default function RootLayout({
             __html: `(function(){var d="dark",s=localStorage.getItem("theme"),p=window.matchMedia("(prefers-color-scheme: dark)").matches,isDark=s==="dark"?!0:s==="light"?!1:d==="system"?p:d==="dark";document.documentElement.classList.toggle("dark",isDark)})();`,
           }}
         />
+        {FESTIVE_HEAD_SCRIPT && <script dangerouslySetInnerHTML={{ __html: FESTIVE_HEAD_SCRIPT }} />}{/* FESTIVE-2026 */}
       </head>
       <body className="min-h-screen bg-white dark:bg-[#0a0a0f] text-gray-900 dark:text-gray-100 transition-colors duration-300 antialiased">
+        <FestiveProvider>{/* FESTIVE-2026 */}
         <CursorAmbientLight />
         <Navbar />
         {children}
         <Footer />
         <RouteAwareCompanion />
         <Analytics />
+        </FestiveProvider>{/* FESTIVE-2026 */}
       </body>
     </html>
   );

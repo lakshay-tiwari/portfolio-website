@@ -7,6 +7,7 @@ import { Menu, X, Bot } from "lucide-react";
 import { navigationItems } from "@/data/navigation";
 import { ThemeSwitcher } from "./ThemeSwitcher";
 import { siteConfig } from "@/data/site";
+import { FestiveToggle } from "@/components/festive/FestiveToggle"; // FESTIVE-2026
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -257,6 +258,7 @@ export function Navbar() {
 
           {/* Right: Agents Button, Theme Switcher & Mobile Menu Toggle */}
           <div className="flex items-center gap-2">
+            <FestiveToggle />{/* FESTIVE-2026 */}
             <Link
               href="/for-agents"
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono font-medium border transition-all duration-200 select-none ${
