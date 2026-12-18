@@ -262,3 +262,89 @@ html[data-festive="on"] #contact .relative.rounded-3xl.overflow-hidden::after {
   left: 16px;
   right: 16px;
 }
+
+/* ── Fairy lights ───────────────────────────────────────────────────────── */
+/*
+ * Fixed strip, 16px tall, over the very top of the viewport: above the navbar
+ * (z-50) but below the cat, and clear of the nav links and buttons, which
+ * start ~14px+ down. Each .festive-light is one drooping wire segment with a
+ * bulb hanging from its lowest point.
+ */
+[data-festive="on"] .festive-lights {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 16px;
+  z-index: 60;
+  display: flex;
+  pointer-events: none;
+}
+
+[data-festive="on"] .festive-light {
+  position: relative;
+  flex: 1 1 0;
+  height: 100%;
+}
+
+/* Wire: a quadratic sag; its lowest point (y = 7) is at the segment centre. */
+[data-festive="on"] .festive-light::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M0 1 Q50 13 100 1' fill='none' stroke='%233a4a63' stroke-width='1.25' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat;
+  background-size: 100% 100%;
+}
+
+/* Bulb with a dark 2px socket on top. */
+[data-festive="on"] .festive-bulb {
+  --festive-bulb: #ff4d4d;
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 4px;
+  height: 6px;
+  margin-left: -2px;
+  border-radius: 1px 1px 2px 2px;
+  background: var(--festive-bulb);
+  box-shadow: 0 0 6px 1px var(--festive-bulb);
+  animation: festive-twinkle 2.4s ease-in-out infinite;
+}
+[data-festive="on"] .festive-bulb::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 1px;
+  width: 2px;
+  height: 2px;
+  background: #3a4a63;
+}
+
+[data-festive="on"] .festive-light:nth-child(4n + 1) .festive-bulb { --festive-bulb: #ff4d4d; }
+[data-festive="on"] .festive-light:nth-child(4n + 2) .festive-bulb { --festive-bulb: #ffc83d; }
+[data-festive="on"] .festive-light:nth-child(4n + 3) .festive-bulb { --festive-bulb: #3ddc84; }
+[data-festive="on"] .festive-light:nth-child(4n + 4) .festive-bulb { --festive-bulb: #8fd3ff; }
+
+/* Staggered twinkle (3n and 5n cycles overlap so neighbours never sync). */
+[data-festive="on"] .festive-light:nth-child(3n + 1) .festive-bulb { animation-delay: -0.3s; }
+[data-festive="on"] .festive-light:nth-child(3n + 2) .festive-bulb { animation-delay: -1.1s; }
+[data-festive="on"] .festive-light:nth-child(3n + 3) .festive-bulb { animation-delay: -1.9s; }
+[data-festive="on"] .festive-light:nth-child(5n + 2) .festive-bulb { animation-duration: 3.1s; }
+[data-festive="on"] .festive-light:nth-child(5n + 4) .festive-bulb { animation-duration: 1.9s; }
+
+@keyframes festive-twinkle {
+  0%, 100% { opacity: 1; box-shadow: 0 0 6px 1px var(--festive-bulb); }
+  50% { opacity: 0.45; box-shadow: 0 0 2px 0 var(--festive-bulb); }
+}
+
+/* About 12 bulbs on narrow screens. */
+@media (max-width: 767px) {
+  [data-festive="on"] .festive-light:nth-child(n + 13) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-festive="on"] .festive-bulb { animation: none; }
+}

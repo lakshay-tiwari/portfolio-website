@@ -9,12 +9,14 @@ import dynamic from "next/dynamic";
  */
 const SnowCanvas = dynamic(() => import("./SnowCanvas"), { ssr: false });
 const PawPrints = dynamic(() => import("./PawPrints"), { ssr: false });
+const FairyLights = dynamic(() => import("./FairyLights"), { ssr: false });
 
 export function FestiveLayers() {
   return (
     <>
       <SnowCanvas />
       <PawPrints />
+      <FairyLights />
     </>
   );
 }
