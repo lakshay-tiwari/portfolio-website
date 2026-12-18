@@ -3,56 +3,94 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Cursor-reactive pixel snow.
+ * Snowfall modelled on leetcode.com's winter effect (measured from a
+ * screencast of it):
  *
- * - 1x backing store and integer coordinates: flakes are crisp square pixels.
- * - Sits at z-index -1 (above the page background, below all content).
- * - Reacts to the pointer only: horizontal pointer speed becomes wind and
- *   flakes near the pointer are nudged away. It never reads the cat.
+ * - Round, soft flakes drawn over the page at low opacity, in three depths:
+ *   tiny dots (~1-2px, ~90px/s, noticeable sideways drift), small flakes
+ *   (~3-4px, ~80px/s) and a few large out-of-focus "bokeh" flakes that drift
+ *   slowly (~30px/s) and wander.
+ * - Each flake keeps its own path; nothing moves the whole field at once. The
+ *   pointer only touches flakes within ~100px: they are pushed aside, and they
+ *   are swept along with the cursor's own motion, so even a small nudge of the
+ *   mouse visibly stirs the nearby snow. It never reads the cat.
  * - One rAF loop, paused while the tab is hidden; nothing under reduced motion.
  */
 
+type Kind = 0 | 1 | 2; // tiny, small, bokeh
+
 type Flake = {
+  kind: Kind;
   x: number;
   y: number;
-  size: 1 | 2 | 3;
-  speed: number; // px/s
+  r: number; // radius, CSS px
   alpha: number;
+  vy: number; // fall speed, px/s
+  drift: number; // own sideways speed, px/s
   phase: number;
-  swayAmp: number;
-  swayFreq: number;
-  vx: number; // transient push from the pointer (px/s)
-  vy: number;
+  swayAmp: number; // px/s of sinusoidal sideways motion
+  swayFreq: number; // rad/s
+  pushX: number; // transient push from the pointer, px/s
+  pushY: number;
 };
 
-const DESKTOP_COUNT = 90;
-const MOBILE_COUNT = 35;
-const MOBILE_BREAKPOINT = 768;
-const REPEL_RADIUS = 70;
-const REPEL_STRENGTH = 260; // px/s at the pointer
-const WIND_TAU = 0.2; // s; wind is mostly gone after ~600 ms
-const WIND_GAIN = 0.35;
-const WIND_MAX = 160; // px/s
+const AREA_PER_FLAKE = 7500; // px² of viewport per flake (~170 on 1440x900)
+const MIN_FLAKES = 30;
+const MAX_FLAKES = 220;
+const REPEL_RADIUS = 100;
+const REPEL_STRENGTH = 1400; // px/s² at the pointer
+const SWEEP_GAIN = 0.9; // share of the cursor's velocity handed to a flake at the pointer
+const SWEEP_SCATTER = 0.6; // extra outward kick, as a share of cursor speed
+const MAX_PUSH = 450; // px/s cap on any flake's push
+const MAX_POINTER_STEP = 160; // px; larger per-frame jumps are re-entries, not motion
+const SWEEP_RESPONSE = 22; // 1/s, how fast a flake picks up the cursor's motion
+const PUSH_DAMPING = 1.8; // 1/s
+const MAX_DPR = 2;
 
-const DARK_RGB = "214,232,255";
-const LIGHT_RGB = "104,142,196";
+const DARK_RGB = "236,244,255";
+const LIGHT_RGB = "110,145,190";
+
+const rand = (min: number, max: number) => min + Math.random() * (max - min);
 
 function makeFlake(width: number, height: number, anywhereY: boolean): Flake {
-  const r = Math.random();
-  const size: 1 | 2 | 3 = r < 0.5 ? 1 : r < 0.85 ? 2 : 3;
-  const base = size === 1 ? 20 : size === 2 ? 32 : 46;
-  return {
+  const roll = Math.random();
+  const kind: Kind = roll < 0.55 ? 0 : roll < 0.92 ? 1 : 2;
+  const base = {
+    kind,
     x: Math.random() * width,
-    y: anywhereY ? Math.random() * height : -size - Math.random() * 40,
-    size,
-    speed: base + Math.random() * 14,
-    alpha: size === 1 ? 0.55 + Math.random() * 0.1 : size === 2 ? 0.7 + Math.random() * 0.1 : 0.85 + Math.random() * 0.05,
+    y: 0,
     phase: Math.random() * Math.PI * 2,
-    swayAmp: 6 + Math.random() * 10,
-    swayFreq: 0.4 + Math.random() * 0.6,
-    vx: 0,
-    vy: 0,
+    pushX: 0,
+    pushY: 0,
   };
+  let flake: Flake;
+  if (kind === 0) {
+    flake = { ...base, r: rand(0.7, 1.1), alpha: rand(0.4, 0.65), vy: rand(60, 130), drift: rand(-40, 40), swayAmp: rand(5, 15), swayFreq: rand(0.8, 1.6) };
+  } else if (kind === 1) {
+    flake = { ...base, r: rand(1.3, 2), alpha: rand(0.45, 0.7), vy: rand(62, 95), drift: rand(-18, 18), swayAmp: rand(8, 20), swayFreq: rand(0.5, 1.1) };
+  } else {
+    flake = { ...base, r: rand(3.5, 6), alpha: rand(0.1, 0.2), vy: rand(20, 40), drift: rand(-10, 10), swayAmp: rand(15, 30), swayFreq: rand(0.25, 0.6) };
+  }
+  flake.y = anywhereY ? Math.random() * height : -flake.r * 2 - Math.random() * 60;
+  return flake;
+}
+
+/** Pre-rendered soft disc used for the bokeh flakes (cheaper than per-frame gradients). */
+function makeBokehSprite(rgb: string): HTMLCanvasElement {
+  const size = 64;
+  const c = document.createElement("canvas");
+  c.width = size;
+  c.height = size;
+  const g = c.getContext("2d");
+  if (g) {
+    const grad = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+    grad.addColorStop(0, `rgba(${rgb},1)`);
+    grad.addColorStop(0.45, `rgba(${rgb},0.75)`);
+    grad.addColorStop(1, `rgba(${rgb},0)`);
+    g.fillStyle = grad;
+    g.fillRect(0, 0, size, size);
+  }
+  return c;
 }
 
 export default function SnowCanvas() {
@@ -77,14 +115,16 @@ export default function SnowCanvas() {
     let height = 0;
     const flakes: Flake[] = [];
 
-    const targetCount = () => (window.innerWidth < MOBILE_BREAKPOINT ? MOBILE_COUNT : DESKTOP_COUNT);
+    const targetCount = () =>
+      Math.max(MIN_FLAKES, Math.min(MAX_FLAKES, Math.round((width * height) / AREA_PER_FLAKE)));
 
     const resize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
-      // 1x backing store: no devicePixelRatio scaling, CSS keeps it pixelated.
-      canvas.width = width;
-      canvas.height = height;
+      const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const count = targetCount();
       if (flakes.length > count) flakes.length = count;
       while (flakes.length < count) flakes.push(makeFlake(width, height, true));
@@ -95,38 +135,35 @@ export default function SnowCanvas() {
     };
     resize();
 
-    // Theme colour (dark site default; light theme gets a deeper ice blue).
+    // Theme colour: soft white on the dark theme, deeper ice blue on light.
     let rgb = DARK_RGB;
+    let bokeh = makeBokehSprite(rgb);
     const readTheme = () => {
-      rgb = document.documentElement.classList.contains("dark") ? DARK_RGB : LIGHT_RGB;
+      const next = document.documentElement.classList.contains("dark") ? DARK_RGB : LIGHT_RGB;
+      if (next !== rgb) {
+        rgb = next;
+        bokeh = makeBokehSprite(rgb);
+      }
     };
     readTheme();
     const themeObserver = new MutationObserver(readTheme);
     themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
 
-    // Pointer state: listeners only store the latest position, the loop applies it.
+    // Pointer: listeners only store the latest position; the loop applies it.
     let pointerX = 0;
     let pointerY = 0;
     let hasPointer = false;
-    let pointerDirty = false;
-    let lastPointerX = 0;
-    let wind = 0;
-
     const onPointerMove = (e: PointerEvent) => {
       pointerX = e.clientX;
       pointerY = e.clientY;
-      if (!hasPointer) lastPointerX = pointerX;
       hasPointer = true;
-      pointerDirty = true;
     };
     const onTouchMove = (e: TouchEvent) => {
       const t = e.touches[0];
       if (!t) return;
       pointerX = t.clientX;
       pointerY = t.clientY;
-      if (!hasPointer) lastPointerX = pointerX;
       hasPointer = true;
-      pointerDirty = true;
     };
     const onPointerGone = () => {
       hasPointer = false;
@@ -134,12 +171,16 @@ export default function SnowCanvas() {
     const onMouseOut = (e: MouseEvent) => {
       if (!e.relatedTarget) hasPointer = false;
     };
-
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("touchmove", onTouchMove, { passive: true });
     window.addEventListener("touchend", onPointerGone, { passive: true });
     window.addEventListener("blur", onPointerGone);
     document.addEventListener("mouseout", onMouseOut, { passive: true });
+
+    // Cursor velocity, measured in the loop from the stored position.
+    let prevPointerX = 0;
+    let prevPointerY = 0;
+    let hadPointer = false;
 
     let rafId: number | null = null;
     let last = performance.now();
@@ -151,59 +192,90 @@ export default function SnowCanvas() {
       last = now;
       elapsed += dt;
 
-      // Wind from the pointer's horizontal velocity, decaying exponentially.
-      const decay = Math.exp(-dt / WIND_TAU);
-      if (pointerDirty && dt > 0) {
-        const instVx = (pointerX - lastPointerX) / dt;
-        wind = wind * decay + instVx * WIND_GAIN * (1 - decay);
-        pointerDirty = false;
-      } else {
-        wind *= decay;
-      }
-      lastPointerX = pointerX;
-      if (wind > WIND_MAX) wind = WIND_MAX;
-      else if (wind < -WIND_MAX) wind = -WIND_MAX;
-      // No pointer at all (e.g. touch device at rest): slow ambient drift.
-      const ambient = hasPointer ? 0 : Math.sin(elapsed * 0.25) * 8;
-
       ctx.clearRect(0, 0, width, height);
+      const damping = Math.exp(-dt * PUSH_DAMPING);
 
-      const pushDecay = Math.exp(-dt * 3);
+      let pointerVX = 0;
+      let pointerVY = 0;
+      if (hasPointer && hadPointer && dt > 0) {
+        const mx = pointerX - prevPointerX;
+        const my = pointerY - prevPointerY;
+        if (Math.abs(mx) < MAX_POINTER_STEP && Math.abs(my) < MAX_POINTER_STEP) {
+          pointerVX = mx / dt;
+          pointerVY = my / dt;
+        }
+      }
+      const pointerSpeed = Math.hypot(pointerVX, pointerVY);
+      prevPointerX = pointerX;
+      prevPointerY = pointerY;
+      hadPointer = hasPointer;
+
       for (let i = 0; i < flakes.length; i++) {
         const f = flakes[i];
 
+        // Local pointer influence only: flakes near the cursor are pushed away
+        // from it and swept along with its motion. Lighter flakes react more.
         if (hasPointer) {
           const dx = f.x - pointerX;
           const dy = f.y - pointerY;
           const d2 = dx * dx + dy * dy;
           if (d2 < REPEL_RADIUS * REPEL_RADIUS && d2 > 0.01) {
             const d = Math.sqrt(d2);
+            const nx = dx / d;
+            const ny = dy / d;
             const k = 1 - d / REPEL_RADIUS;
-            const push = REPEL_STRENGTH * k * k * dt * 6;
-            f.vx += (dx / d) * push;
-            f.vy += (dy / d) * push * 0.5;
+            const lightness = f.kind === 2 ? 0.6 : f.kind === 1 ? 0.85 : 1;
+            const a = REPEL_STRENGTH * k * k * dt;
+            f.pushX += nx * a;
+            f.pushY += ny * a * 0.6;
+            if (pointerSpeed > 0) {
+              // Blend toward the cursor's velocity instead of adding it every
+              // frame, so a held-still flake never outruns the mouse.
+              const blend = Math.min(1, k * lightness * SWEEP_RESPONSE * dt);
+              f.pushX += (pointerVX * SWEEP_GAIN - f.pushX) * blend;
+              f.pushY += (pointerVY * SWEEP_GAIN - f.pushY) * blend;
+              const kick = pointerSpeed * SWEEP_SCATTER * k * lightness * 8 * dt;
+              f.pushX += nx * kick;
+              f.pushY += ny * kick;
+            }
+            const p = Math.hypot(f.pushX, f.pushY);
+            if (p > MAX_PUSH) {
+              f.pushX *= MAX_PUSH / p;
+              f.pushY *= MAX_PUSH / p;
+            }
           }
         }
-        f.vx *= pushDecay;
-        f.vy *= pushDecay;
-
-        const windFactor = 0.6 + f.size * 0.2;
-        f.x += ((wind + ambient) * windFactor + f.vx) * dt;
-        f.y += (f.speed + f.vy) * dt;
-
-        // Wrap at the edges and the bottom.
-        if (f.y > height + 4) {
-          f.y = -f.size - Math.random() * 20;
-          f.x = Math.random() * width;
-        } else if (f.y < -40) {
-          f.y = height;
-        }
-        if (f.x < -20) f.x += width + 40;
-        else if (f.x > width + 20) f.x -= width + 40;
+        f.pushX *= damping;
+        f.pushY *= damping;
 
         const sway = Math.sin(elapsed * f.swayFreq + f.phase) * f.swayAmp;
-        ctx.fillStyle = `rgba(${rgb},${f.alpha})`;
-        ctx.fillRect(Math.round(f.x + sway), Math.round(f.y), f.size, f.size);
+        f.x += (f.drift + sway + f.pushX) * dt;
+        f.y += (f.vy + f.pushY) * dt;
+
+        // Respawn above the top once off the bottom; wrap at the sides.
+        const margin = f.r * 3;
+        if (f.y > height + margin) {
+          f.y = -margin - Math.random() * 40;
+          f.x = Math.random() * width;
+          f.pushX = 0;
+          f.pushY = 0;
+        } else if (f.y < -margin - 80) {
+          f.y = height + margin;
+        }
+        if (f.x < -margin) f.x += width + margin * 2;
+        else if (f.x > width + margin) f.x -= width + margin * 2;
+
+        if (f.kind === 2) {
+          const s = f.r * 2.4;
+          ctx.globalAlpha = f.alpha;
+          ctx.drawImage(bokeh, f.x - s / 2, f.y - s / 2, s, s);
+          ctx.globalAlpha = 1;
+        } else {
+          ctx.fillStyle = `rgba(${rgb},${f.alpha})`;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
     };
 
