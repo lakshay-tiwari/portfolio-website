@@ -59,3 +59,137 @@
   background-color: #ff6b6b;
   border-color: rgba(255, 168, 168, 0.45);
 }
+
+/* ── Palette shift (dark theme only) ────────────────────────────────────── */
+/*
+ * The site has no colour tokens: colours are Tailwind utility classes. So the
+ * "tokens" overridden here are those utilities, re-pointed under
+ * html.dark[data-festive="on"] (one more class + attribute than Tailwind's
+ * `.dark .dark\:x`, so these win without !important). Light theme keeps its
+ * normal palette; snow, lights, caps and the heatmap still apply there.
+ *
+ *   background #0b1220   surface #111a2e   text #e6f1ff
+ *   accent red #e5484d (solid fills use #c93a3f for AA with white text)
+ *   gold #f5c542 (accent text, borders, rings)
+ */
+
+/* Page background: midnight blue with faint red / gold / ice glows. */
+html.dark[data-festive="on"] body {
+  background-color: #0b1220;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(229, 72, 77, 0.07) 0%, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(245, 197, 66, 0.05) 0%, transparent 50%),
+    radial-gradient(at 50% 100%, rgba(143, 211, 255, 0.05) 0%, transparent 50%);
+}
+
+html.dark[data-festive="on"] .dark\:bg-\[\#0a0a0f\]\/80 {
+  background-color: rgba(11, 18, 32, 0.8);
+}
+html.dark[data-festive="on"] .dark\:bg-\[\#0f0f15\]\/95 {
+  background-color: rgba(17, 26, 46, 0.95);
+}
+html.dark[data-festive="on"] .dark\:bg-\[\#0d1117\]\/80 {
+  background-color: rgba(17, 26, 46, 0.8);
+}
+
+/* Section ambient tints: emerald -> red / gold. */
+html.dark[data-festive="on"] :is(.section-ambient, .section-gradient-warm, .section-gradient-cool)::before {
+  background-image:
+    radial-gradient(ellipse 70% 50% at 25% 10%, rgba(229, 72, 77, 0.045) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 55% at 75% 90%, rgba(245, 197, 66, 0.035) 0%, transparent 65%);
+}
+
+/* Frosted-glass cards. */
+html.dark[data-festive="on"] :is(.surface, .card-base, .skill-card) {
+  background-color: rgba(17, 26, 46, 0.55);
+  border-color: rgba(143, 211, 255, 0.12);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+html.dark[data-festive="on"] .surface {
+  box-shadow:
+    inset 0 1px 0 0 rgba(230, 241, 255, 0.08),
+    0 24px 48px -28px rgba(0, 0, 0, 0.75);
+}
+html.dark[data-festive="on"] .tag {
+  background-color: rgba(143, 211, 255, 0.06);
+  color: #b4c5de;
+  --tw-ring-color: rgba(143, 211, 255, 0.1);
+}
+
+/* Ice-tinted text. */
+html.dark[data-festive="on"] .dark\:text-white { color: #f0f7ff; }
+html.dark[data-festive="on"] .dark\:text-gray-100 { color: #e6f1ff; }
+html.dark[data-festive="on"] .dark\:text-gray-200 { color: #d6e6fa; }
+html.dark[data-festive="on"] .dark\:text-gray-300 { color: #c3d4ec; }
+html.dark[data-festive="on"] .dark\:text-gray-400 { color: #a4b6d0; }
+html.dark[data-festive="on"] .dark\:text-gray-500 { color: #8a9bb8; }
+
+/* Accent text: gold. */
+html.dark[data-festive="on"] :is(
+  .text-primary-400, .text-primary-500, .text-primary-600, .text-primary-700,
+  .dark\:text-primary-300, .dark\:text-primary-400
+) {
+  color: #f5c542;
+}
+html.dark[data-festive="on"] :is(
+  .hover\:text-primary-500:hover, .hover\:text-primary-600:hover, .dark\:hover\:text-primary-400:hover,
+  .group:hover .group-hover\:text-primary-500, .group:hover .group-hover\:text-primary-600,
+  .group:hover .dark\:group-hover\:text-primary-400,
+  .group\/card:hover .group-hover\/card\:text-primary-600, .group\/card:hover .dark\:group-hover\/card\:text-primary-400
+) {
+  color: #ffd666;
+}
+
+/* Solid accent fills: red (darkened so white text stays AA). */
+html.dark[data-festive="on"] :is(
+  .bg-primary-400, .bg-primary-500, .bg-primary-600, .bg-primary-700,
+  .dark\:bg-primary-400, .dark\:bg-primary-500, .dark\:bg-primary-700
+) {
+  background-color: #c93a3f;
+}
+html.dark[data-festive="on"] :is(
+  .hover\:bg-primary-500:hover, .hover\:bg-primary-700:hover, .hover\:bg-primary-800:hover,
+  .dark\:hover\:bg-primary-600:hover
+) {
+  background-color: #b13136;
+}
+html.dark[data-festive="on"] .\[box-shadow\:inset_0_1px_0_0_rgba\(255\2c 255\2c 255\2c 0\.18\)\2c 0_4px_14px_-4px_rgba\(16\2c 185\2c 129\2c 0\.35\)\] {
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.18), 0 4px 14px -4px rgba(229, 72, 77, 0.4);
+}
+
+/* Translucent accent fills: red tints. */
+html.dark[data-festive="on"] :is(.bg-primary-500\/5, .dark\:bg-primary-500\/5) { background-color: rgba(229, 72, 77, 0.06); }
+html.dark[data-festive="on"] :is(.bg-primary-500\/10, .dark\:bg-primary-500\/10) { background-color: rgba(229, 72, 77, 0.12); }
+html.dark[data-festive="on"] :is(.bg-primary-500\/15, .dark\:bg-primary-500\/15) { background-color: rgba(229, 72, 77, 0.16); }
+html.dark[data-festive="on"] :is(.bg-accent-500\/10, .dark\:bg-accent-500\/10, .dark\:bg-accent-500\/15) { background-color: rgba(245, 197, 66, 0.1); }
+html.dark[data-festive="on"] :is(
+  .hover\:bg-primary-500\/5:hover, .dark\:hover\:bg-primary-500\/5:hover,
+  .dark\:hover\:bg-primary-500\/10:hover, .hover\:bg-primary-500\/15:hover
+) {
+  background-color: rgba(229, 72, 77, 0.14);
+}
+
+/* Accent borders and rings: gold. */
+html.dark[data-festive="on"] :is(.border-primary-500\/20, .dark\:border-primary-500\/20) { border-color: rgba(245, 197, 66, 0.25); }
+html.dark[data-festive="on"] :is(.border-primary-500\/30, .border-primary-500\/40, .border-primary-500\/50, .border-primary-500) { border-color: rgba(245, 197, 66, 0.45); }
+html.dark[data-festive="on"] :is(
+  .hover\:border-primary-400:hover, .hover\:border-primary-500\/40:hover, .hover\:border-primary-500\/50:hover,
+  .dark\:hover\:border-primary-500\/40:hover
+) {
+  border-color: rgba(245, 197, 66, 0.5);
+}
+html.dark[data-festive="on"] :is(.ring-primary-400, .ring-primary-500, .dark\:ring-primary-400) { --tw-ring-color: #f5c542; }
+html.dark[data-festive="on"] :is(.hover\:ring-primary-400\/60:hover, .group:hover .group-hover\:ring-primary-500\/60) { --tw-ring-color: rgba(245, 197, 66, 0.6); }
+
+/* Accent gradients. */
+html.dark[data-festive="on"] .text-gradient {
+  background-image: linear-gradient(to right, #f5c542, #ff8a8a, #f5c542);
+}
+html.dark[data-festive="on"] .from-primary-500\/40 { --tw-gradient-from: rgba(229, 72, 77, 0.45) var(--tw-gradient-from-position); }
+html.dark[data-festive="on"] .dark\:from-primary-500\/15 { --tw-gradient-from: rgba(229, 72, 77, 0.16) var(--tw-gradient-from-position); }
+html.dark[data-festive="on"] .dark\:to-accent-500\/15 { --tw-gradient-to: rgba(245, 197, 66, 0.12) var(--tw-gradient-to-position); }
+
+/* Selection and the global keyboard focus ring. */
+html.dark[data-festive="on"] ::selection { background-color: rgba(229, 72, 77, 0.35); }
+html.dark[data-festive="on"] :focus-visible { outline-color: rgba(245, 197, 66, 0.75); }
