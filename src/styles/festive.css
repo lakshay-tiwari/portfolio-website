@@ -36,3 +36,26 @@
   image-rendering: crisp-edges;
   image-rendering: pixelated;
 }
+
+/* ── Coding Activity heatmap ────────────────────────────────────────────── */
+/*
+ * The grid and its Less/More legend share getIntensityClass(), so each level
+ * is identified by its base (non-dark:) background class, present in both
+ * themes. Level 0 keeps the current neutral. Green rises to red.
+ */
+[data-festive="on"] #activity .w-3.h-3.rounded-sm.bg-primary-200 {
+  background-color: #1e5b3a;
+  border-color: rgba(47, 143, 86, 0.45);
+}
+[data-festive="on"] #activity .w-3.h-3.rounded-sm.bg-primary-400 {
+  background-color: #2f8f56;
+  border-color: rgba(61, 220, 132, 0.35);
+}
+[data-festive="on"] #activity .w-3.h-3.rounded-sm.bg-primary-500 {
+  background-color: #c9484a;
+  border-color: rgba(255, 107, 107, 0.4);
+}
+[data-festive="on"] #activity .w-3.h-3.rounded-sm.bg-primary-600 {
+  background-color: #ff6b6b;
+  border-color: rgba(255, 168, 168, 0.45);
+}
