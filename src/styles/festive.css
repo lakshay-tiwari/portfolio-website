@@ -6,3 +6,20 @@
  * absent none of these selectors match, so the site renders exactly as normal.
  * Delete this file (and its import in app/layout.tsx) to remove the theme.
  */
+
+/* ── Pixel snow ─────────────────────────────────────────────────────────── */
+/*
+ * z-index -1 in the root stacking context: painted over the page background
+ * (and the film grain), under every piece of content, and far under the cat
+ * (#oneko-cat, z-index 9999).
+ */
+[data-festive="on"] .festive-snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+}
