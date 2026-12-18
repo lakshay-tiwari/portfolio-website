@@ -348,3 +348,14 @@ html[data-festive="on"] #contact .relative.rounded-3xl.overflow-hidden::after {
 @media (prefers-reduced-motion: reduce) {
   [data-festive="on"] .festive-bulb { animation: none; }
 }
+
+/* ── Winter cat ─────────────────────────────────────────────────────────── */
+/*
+ * Same sprite sheet layout as /oneko.png with a pixel Santa hat on every frame
+ * (and a scarf on the seated poses). Only the image is swapped: the cat's
+ * code, size, frames and behaviour are untouched. !important is needed
+ * because the cat sets background-image inline.
+ */
+[data-festive="on"] #oneko-cat {
+  background-image: url("/festive/oneko-winter.png") !important;
+}
