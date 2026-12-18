@@ -193,3 +193,72 @@ html.dark[data-festive="on"] .dark\:to-accent-500\/15 { --tw-gradient-to: rgba(2
 /* Selection and the global keyboard focus ring. */
 html.dark[data-festive="on"] ::selection { background-color: rgba(229, 72, 77, 0.35); }
 html.dark[data-festive="on"] :focus-visible { outline-color: rgba(245, 197, 66, 0.75); }
+
+/* ── Snow caps ──────────────────────────────────────────────────────────── */
+/*
+ * Pixel snow on top of cards: a pseudo-element with a 2px-stepped lumpy top,
+ * a faint shade line and three small drips. Absolutely positioned (no layout
+ * shift) and pointer-events: none. Cards without overflow clipping get the cap
+ * sitting on their top edge; cards with overflow: hidden get it just inside.
+ * Skill cards already use ::before (hover sheen), so they use ::after.
+ */
+html[data-festive="on"] :is(
+  #projects article.group\/project > div:first-child,
+  #activity .surface,
+  #projects article.card-base,
+  .skill-card,
+  #contact .relative.rounded-3xl.overflow-hidden
+) {
+  --festive-cap-fill: #eaf4ff;
+  --festive-cap-shade: #b9d4f2;
+}
+
+html[data-festive="on"] #projects article.group\/project > div:first-child {
+  position: relative;
+}
+
+html[data-festive="on"] #projects article.group\/project > div:first-child::before,
+html[data-festive="on"] #activity .surface::before,
+html[data-festive="on"] #projects article.card-base::after,
+html[data-festive="on"] .skill-card::after,
+html[data-festive="on"] #contact .relative.rounded-3xl.overflow-hidden::after {
+  content: "";
+  position: absolute;
+  height: 13px;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(
+    to bottom,
+    var(--festive-cap-fill) 0 6px,
+    var(--festive-cap-shade) 6px 8px,
+    var(--festive-cap-fill) 8px 11px,
+    var(--festive-cap-shade) 11px 13px
+  );
+  clip-path: polygon(
+    0 8px, 0 6px, 2px 6px, 2px 4px, 3% 4px, 3% 2px, 7% 2px, 7% 0, 15% 0, 15% 2px,
+    19% 2px, 19% 4px, 23% 4px, 23% 2px, 27% 2px, 27% 0, 38% 0, 38% 2px, 42% 2px, 42% 4px,
+    46% 4px, 46% 2px, 50% 2px, 50% 0, 60% 0, 60% 2px, 64% 2px, 64% 4px, 69% 4px, 69% 2px,
+    73% 2px, 73% 0, 86% 0, 86% 2px, 91% 2px, 91% 4px, calc(100% - 2px) 4px, calc(100% - 2px) 6px,
+    100% 6px, 100% 8px,
+    calc(82% + 4px) 8px, calc(82% + 4px) 11px, calc(82% + 2px) 11px, calc(82% + 2px) 13px, 82% 13px, 82% 8px,
+    calc(57% + 2px) 8px, calc(57% + 2px) 10px, 57% 10px, 57% 8px,
+    calc(18% + 4px) 8px, calc(18% + 4px) 10px, calc(18% + 2px) 10px, calc(18% + 2px) 12px, 18% 12px, 18% 8px
+  );
+}
+
+/* Resting on the top edge (no overflow clipping on these). */
+html[data-festive="on"] #projects article.group\/project > div:first-child::before,
+html[data-festive="on"] #activity .surface::before {
+  top: -6px;
+  left: 14px;
+  right: 14px;
+}
+
+/* Just inside the top edge (these cards clip overflow). */
+html[data-festive="on"] #projects article.card-base::after,
+html[data-festive="on"] .skill-card::after,
+html[data-festive="on"] #contact .relative.rounded-3xl.overflow-hidden::after {
+  top: 0;
+  left: 16px;
+  right: 16px;
+}
